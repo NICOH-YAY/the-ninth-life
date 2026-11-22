@@ -1,0 +1,46 @@
+{
+  "index": 12,
+  "id": "metamorphosis",
+  "job_id": "9d20ccb8-9a85-439f-ba1d-cb172025a7d2",
+  "selection": "selected",
+  "reason": "Real armor/crown/cloth transformation, calibrated final air reference; one uniform source scale.",
+  "localSource": "assets/sovereign-v12/metamorphosis-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795327459.968736,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_060419_9d20ccb8-9a85-439f-ba1d-cb172025a7d2.png",
+  "actualProviderParams": {
+    "prompt": "Production sprite atlas for ORIGINAL pixel action game. Preserve reference WINTER TYRANT cat identity: SHORT FLAT FELINE face, broad whisker cheeks, tiny nearly flush black cat nose, short upright triangular CAT ears, white ivory fur, severe red narrow eyes, lean tall angular humanoid torso, silver/champagne armor, tall gold/obsidian crown, crimson lining and obsidian ragged royal mantle, physical dark steel long sword with bright ivory/gold edge. NO canine/wolf/fox snout, no chibi, no bulky cute proportions. Genuine crisp 16-bit pixel sprites, hard flat32color clusters, no painterly blur/3D/soft gradients. Transparent empty background. Strict exactly6 equal columns; rows specified below; every cell SAME dimension, same anatomy/proportions and scale; centered hips horizontal, boots at same baseline88percent cellheight, whole weapon/mantle in cell, no text/gridlines/scenery. Sideview facing LEFT, sword reaches LEFT. Tall standing core excluding crown/cape/sword about46percent cellheight; roomy padding. Every frame physically different, continuous coherent action with drawn paws/hips/shoulders/cloth.\nExactly2rows6cols12frames continuous transformation. Frames0-3 normal silverivory king with crimson mantle and long steel sword, core148; body strains and crown cracks; frames4-7 silver chestarmor opens/champagne ribsegments part, bright MAGENTA/gold innerlight, body grows taller; frames8-11 full172core ASCENDED same cat face, splintered crown floatingfragments, two ragged crimson/obsidian cloakwingpanels unfold, legs now hang/hover, white hands and long steel sword remain. Actual drawn anatomical/cloth/crown changes everyframe; no opaque light hides transformation, no giant monster/new species.",
+    "aspect_ratio": "21:9",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "ad59a276-f836-4635-befd-44917acd60fb",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055103_ad59a276-f836-4635-befd-44917acd60fb.png"
+        }
+      },
+      {
+        "role": "image",
+        "data": {
+          "id": "022cede2-e1a5-4c06-a6fa-4ea33691896d",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055428_022cede2-e1a5-4c06-a6fa-4ea33691896d.png"
+        }
+      }
+    ],
+    "width": 2688,
+    "height": 1152,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "input": "assets/sovereign-v12/weary-throne-original.png",
+  "output": "godot/art/weary-throne-v12.png",
+  "source": [
+    2688,
+    1152
+  ],
+  "grid": [
+    6,
+    2
+  ],
+  "cell": [
+    320,
+    320
+  ],
+  "foot": [
+    160,
+    280
+  ],
+  "bodyHeight": 148,
+  "registration": {
+    "paleSourceHead": [
+      223.63849033063008,
+      49
+    ],
+    "paleSourceFoot": 480,
+    "sourceBodyHeight": 432,
+    "uniformScale": 0.3392857142857143,
+    "logicalWidth": 76,
+    "method": "Largest connected low-saturation WHITE FACE component measures ear/fur top (disconnected champagne crown highlights excluded); Boot corridor alpha includes dark toes/shadows for battle actors; accepted narrative composites retain their pale anatomical landmark registration. Low-left sword and outer-right tail excluded. One neutral reference scale per sheet; no per-pose fitting."
+  },
+  "rowBounds": [
+    0,
+    576,
+    1152
+  ],
+  "sha256": "2400db786a3e5a1dcf2d6c7492f68dc91269520982f91782dd8cf58964132a5d",
+  "frames": [
+    {
+      "row": 0,
+      "col": 0,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        79
+      ],
+      "fullArtBounds": [
+        -64,
+        -120,
+        132,
+        124
+      ],
+      "opaque": 8608,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        79
+      ],
+      "fullArtBounds": [
+        -64,
+        -120,
+        132,
+        124
+      ],
+      "opaque": 8744,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        79
+      ],
+      "fullArtBounds": [
+        -64,
+        -120,
+        134,
+        124
+      ],
+      "opaque": 8976,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        79
+      ],
+      "fullArtBounds": [
+        -64,
+        -122,
+        132,
+        126
+      ],
+      "opaque": 9116,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        79
+      ],
+      "fullArtBounds": [
+        -64,
+        -120,
+        132,
+        124
+      ],
+      "opaque": 8724,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        79
+      ],
+      "fullArtBounds": [
+        -64,
+        -120,
+        132,
+        124
+      ],
+      "opaque": 8604,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        80
+      ],
+      "fullArtBounds": [
+        -64,
+        -122,
+        134,
+        126
+      ],
+      "opaque": 8796,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        80
+      ],
+      "fullArtBounds": [
+        -66,
+        -122,
+        136,
+        126
+      ],
+      "opaque": 8856,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        80
+      ],
+      "fullArtBounds": [
+        -66,
+        -126,
+        136,
+        130
+      ],
+      "opaque": 9044,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        81
+      ],
+      "fullArtBounds": [
+        -70,
+        -138,
+        140,
+        140
+      ],
+      "opaque": 8984,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        81
+      ],
+      "fullArtBounds": [
+        -70,
+        -152,
+        140,
+        154
+      ],
+      "opaque": 9784,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        37.93867246680332,
+        81
+      ],
+      "fullArtBounds": [
+        -68,
+        -158,
+        132,
+        160
+      ],
+      "opaque": 9780,
+      "clipped": 0
+    }
+  ]
+}

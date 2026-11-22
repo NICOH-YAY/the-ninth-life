@@ -1,5 +1,7 @@
 > AI-use disclosure: Drafted with Claude (Anthropic) from the course syllabus dates and Nicoh's decisions. Dates and tasks are proposals until Nicoh accepts them.
 
+Current November22 presentation/contact/final-encounter contract: [docs/sovereign-v12.md](docs/sovereign-v12.md) and [docs/last-reckoning.md](docs/last-reckoning.md). The restored classic player kit remains; no Pressure reserve or oath bargain. These supersede conflicting older size, hitbox, animation and final-enemy values below.
+
 # The Ninth Life: Initial Project Plan and Risk Profile
 
 **Version:** Initial (G1), November 15, 2026

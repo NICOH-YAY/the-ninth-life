@@ -1,4 +1,5 @@
 // AI-use disclosure: Codex-authored actual Godot physical-body animation verification.
+import './qa-runtime.mjs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -67,7 +68,7 @@ const prepare=async(key,id,label)=>{
   await wait(s=>!s.active_move,10000);await page.keyboard.press(key);const frames=new Set(),regions=new Set(),samples=[];const end=Date.now()+2500;let seen=false;
   while(Date.now()<end){const s=await state();collectEnemy(s);
    if(s.active_move===id&&s.player_move_stage==='tell'){
-    seen=true;assert(s.actor_motion.startsWith('prepare_')&&s.actor_frame<=5,label+' tell must use physical sword preparation frames');assert(!s.telegraphs.some(t=>['sweep','thrust'].includes(t.kind)),label+' basic tell must have no projected attack/hologram');frames.add(s.actor_frame);regions.add(s.actor_region);samples.push({motion:s.actor_motion,frame:s.actor_frame,region:s.actor_region,path:s.king_sprite_path,tell:s.telegraphs});
+    seen=true;assert((s.phase===2?s.actor_motion.startsWith('sovereign_')&&s.actor_frame<=4:s.actor_motion.startsWith('prepare_')&&s.actor_frame<=5),label+' tell must use physical sword preparation frames');assert(!s.telegraphs.some(t=>['sweep','thrust'].includes(t.kind)),label+' basic tell must have no projected attack/hologram');frames.add(s.actor_frame);regions.add(s.actor_region);samples.push({motion:s.actor_motion,frame:s.actor_frame,region:s.actor_region,path:s.king_sprite_path,tell:s.telegraphs});
    }else if(seen)break;
    await page.waitForTimeout(6);
   }
@@ -77,6 +78,22 @@ const prepare=async(key,id,label)=>{
  }
  assert.fail(label+' must visibly draw at least three different physical preparation frames at its real short timing: '+JSON.stringify(attempts));
 };
+const allAirAttacks=async()=>{
+ const body=await state();assert(body.body_rect,'The actual exported engine must publish its shared body geometry');assert(Math.abs(body.body_rect.y-(464-body.y-166))<0.1&&body.body_rect.w===56&&body.body_rect.h===154,'The hovering core must match the visible large body, not legacy foot-relative circles');report.checks.hoverCore={body:body.body_rect,enemy:body.enemy_body_rect,renderY:body.actor_render_y,logicalY:body.y};
+ const drawn=new Map();
+ const record=s=>{if(s.phase!==2||!s.active_move||s.actor_motion.startsWith('prepare_'))return;const key=s.active_move==='cleave'?'cleave-'+s.combo:s.active_move;if(!['cleave-0','cleave-1','cleave-2','throw','reap','nova'].includes(key))return;const row=drawn.get(key)??{frames:new Set(),regions:new Set(),paths:new Set(),motions:new Set()};row.frames.add(s.actor_frame);row.regions.add(s.king_sprite_path+':'+s.actor_region);row.paths.add(s.king_sprite_path);row.motions.add(s.actor_motion);drawn.set(key,row);};
+ await wait(s=>!s.active_move,10000);await page.waitForTimeout(2000);await page.keyboard.down('j');
+ let end=Date.now()+4300;while(Date.now()<end){record(await state());await page.waitForTimeout(8);}await page.keyboard.up('j');
+ for(const [key,id]of[['k','throw'],['l','reap'],['f','nova']]){
+  await wait(s=>!s.active_move,12000);await page.waitForTimeout(200);await page.keyboard.press(key);let seen=false;end=Date.now()+6000;
+  while(Date.now()<end){const s=await state();record(s);if(s.active_move===id)seen=true;else if(seen)break;await page.waitForTimeout(8);}assert(seen,'The real '+id+' key must start its phase-two ability');
+ }
+ const rows=Object.fromEntries([...drawn].map(([id,r])=>[id,{frames:[...r.frames],regions:[...r.regions],paths:[...r.paths],motions:[...r.motions]}]));report.checks.allSixAirAttacks=rows;
+ assert.equal(drawn.size,6,'All three slash stages and K/L/F must animate in the hovering form');
+ for(const [id,r]of drawn){assert(r.regions.size>=3,id+' must show changing physical contact/recovery frames, not only a preparation pose');assert([...r.frames].some(f=>f>=6),id+' must reach the second half of its real twelve-frame action');}
+ const keys=[...drawn.keys()];for(let a=0;a<keys.length;a++)for(let b=a+1;b<keys.length;b++){const one=drawn.get(keys[a]).regions,two=drawn.get(keys[b]).regions;assert(![...one].some(region=>two.has(region)),keys[a]+' and '+keys[b]+' must have independent physical attack atlas regions');}
+ await shot('all-six-sovereign-attacks');
+};
 try{
  await page.goto(base+'?debug=1&mode=scripted&seed=42&bodyanimation='+Date.now());await wait(s=>s.mode==='menu',90000);report.checks.engine=(await state()).engine;
  await page.keyboard.press('Enter');await enterFight('tutorial');
@@ -85,7 +102,7 @@ try{
  await guardOpening();await prepare('j','cleave','base-sword-body-preparation');await prepare('k','throw','base-thrust-body-preparation');
  await page.keyboard.press('p');await wait(s=>s.phase===2&&s.king_actor==='ascended',10000);await walk('d','ascended-walk');
  await guardOpening();await prepare('j','cleave','ascended-sword-body-preparation');await prepare('k','throw','ascended-crownfall-body-preparation');
- await shot('ascended-body-followthrough');
+ await shot('ascended-body-followthrough');await allAirAttacks();
  await page.keyboard.press('6');await wait(s=>s.mode==='arrival'&&s.life===6);await enterFight('knight');
  const visitorFrames=new Set(),visitorRegions=new Set(),walkingFrames=new Set();const end=Date.now()+12000;let pictured=false;
  while(Date.now()<end){const s=await state();if(['walk','run'].includes(s.enemy_motion))walkingFrames.add(s.enemy_frame);if(s.enemy_motion==='prepare'){visitorFrames.add(s.enemy_frame);visitorRegions.add(s.enemy_region);if(visitorFrames.size>=3&&!pictured){pictured=true;await shot('knight-physical-windup');}}if(visitorFrames.size>=3&&visitorRegions.size>=3)break;await page.waitForTimeout(8);}

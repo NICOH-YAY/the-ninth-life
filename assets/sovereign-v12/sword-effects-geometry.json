@@ -1,0 +1,896 @@
+{
+  "input": "assets/sovereign-v12/sword-effects-original.png",
+  "output": "godot/art/sword-effects-v12.png",
+  "grid": [
+    6,
+    12
+  ],
+  "cell": [
+    192,
+    192
+  ],
+  "palette": 32,
+  "pixelGrid": 2,
+  "airBladeDirection": [
+    0,
+    1
+  ],
+  "singleBladeCrop": [
+    64,
+    0,
+    64,
+    192
+  ],
+  "sha256": "ce925f9d24cd4037a39a50ce7817c749813ec43452167a2afa588c84a6b40c01",
+  "frames": [
+    {
+      "row": 0,
+      "col": 0,
+      "sourceRect": [
+        0,
+        0,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "ce2f64e1c87bb25fbe82461504df7fb39c286c7fd9db81d7fa5c2a7a505d514d"
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "sourceRect": [
+        253,
+        0,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "63221b39e7830112f4ff0a4be3906bdf3bd8210056ee54eab3c64f837fea6b0d"
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "sourceRect": [
+        507,
+        0,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "c02d288975e1181277d8ec446a89297dfedffa1e284195b226087f8a5f9f9156"
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "sourceRect": [
+        760,
+        0,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "470954e58f4fd162f2e9aaaef0909057352a1639dfedeb54513ebd4b9d947120"
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        0,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "1e3886e1bf38535fe393c70124abc7973bbe0144bc3786887601f807d1a39a80"
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        0,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "fc4338944a390c6738b0b18c009b07b3c6650c51616dc84942c9edb7571e2119"
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "sourceRect": [
+        0,
+        224,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "079fa9c8802d604d330aceee555a4a8c6ffddd44e7bf8dc1c50d91fbafc05516"
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "sourceRect": [
+        253,
+        224,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "6dfd1741b88814945892bc8aeabfb35079273d70bd81524209d328df1221bbe5"
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "sourceRect": [
+        507,
+        224,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "0ba3dd590b871826f4aff10a20fbc6252cb97626754fb468f08d144026d68fe9"
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "sourceRect": [
+        760,
+        224,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "51b39fe79ad907104b6757a38fe53f5decca7a79814211c133a0661afd530698"
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        224,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "c6546b6dcd9ee066a5ee4028583234350f0946ab1fc1422c28296de68dd429c6"
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        224,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "668ea8164379aa6feb6ce42160ba550a55cecec47d1811684b6884b531fc262e"
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "sourceRect": [
+        0,
+        448,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "de13cba16d9d9d47e3769d356043606a888307229f17d7fc8665c2775e7c3a1a"
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "sourceRect": [
+        253,
+        448,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "f853775242312ee01ebe0cad3cef9998d6db088e28969c0945ca22a6332b940a"
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "sourceRect": [
+        507,
+        448,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "0bcbc551179b88be45aacefcda386b799fcbf4cf438628e6cfa107a38c4b9e36"
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "sourceRect": [
+        760,
+        448,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "79be448dc6ab81dc3e0bc29ae574dcde541a220530c78ae25096ae5c412e7c73"
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        448,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "50f9aa98700b9017d1b883cd8a93192dc549c4cdee610059667ab5cf72988ed4"
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        448,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "4440c079e98ff33915d18b33fce3e2c9d4071dc5ef6b0adb80000ac09fab1d99"
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "sourceRect": [
+        0,
+        672,
+        253,
+        224
+      ],
+      "direction": "RIGHT",
+      "sha256": "ffd2395fb013abc9923560b67b59eb757ca5acb1842b81465d8175155ddb8f30"
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "sourceRect": [
+        253,
+        672,
+        254,
+        224
+      ],
+      "direction": "RIGHT",
+      "sha256": "a7b75b145a43fc599ae0f190f8cabfc860004d0adf08a2b6fcfc55f03ac5afc7"
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "sourceRect": [
+        507,
+        672,
+        253,
+        224
+      ],
+      "direction": "RIGHT",
+      "sha256": "d6af58ecf768f221ffa913151c520c96b8d15560badf947f3ff518575052288e"
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "sourceRect": [
+        760,
+        672,
+        253,
+        224
+      ],
+      "direction": "RIGHT",
+      "sha256": "38b6d2a10c9ba201cc0ed9104b90faf04902bd1aaaeaada5d0de99394484d298"
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        672,
+        254,
+        224
+      ],
+      "direction": "RIGHT",
+      "sha256": "dcc77795b13348b5f6bbfbccaef016462360bc4ce5f281ae0c4291d11e165de9"
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        672,
+        253,
+        224
+      ],
+      "direction": "RIGHT",
+      "sha256": "6dc23e758bdec8d88391431299f1b2899105305a4740f63869d108f76544cd38"
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "sourceRect": [
+        0,
+        896,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "c92a838db4295f6bac25220e18f1df250d5b4dca54716f024e9368fa554357d2"
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "sourceRect": [
+        253,
+        896,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "168bcb01f216b73458c4098767b4b95fa4b78affcce38a76105ae68043565bc3"
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "sourceRect": [
+        507,
+        896,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "f8b8b79fa56fcdf0d95d3bd88cce05a0ce9c8c204971df0fd71c7e2ce83595c0"
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "sourceRect": [
+        760,
+        896,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "f8aace4c2de7c055e6dcb98f17dfc6784c6298151163b611efd408d2b9c0d8fe"
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        896,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "9da2329b659e92e672fa6d1f3d88f9dfa132b018dda61a8ab62e553c106c09b4"
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        896,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "102f75392d87fb92c9fce04a058009eab12eb27c2d5bd19eeac9ce21c3e73be9"
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "sourceRect": [
+        0,
+        1120,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "cdf140627682269ce662af7d85ef537a11e236c16050a1548978bde914ed43b1"
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "sourceRect": [
+        253,
+        1120,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "0dba12b7944cbe6427d9145cf1fc1995220c3460162062e5e2c285237890396f"
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "sourceRect": [
+        507,
+        1120,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "bbad0c9f9ae4275205a757f0b62d8785cae15b05cd3ae7183017ac7392bb7958"
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "sourceRect": [
+        760,
+        1120,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "6f8dbdeaa94c6f12cccf7f395e8533b7a1282a580b02e9698fa77ccae715b78a"
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        1120,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "bd00579e2de8e4546d5742b8dc48f3470bad8fd45a9ad43b1a5a63106aec6cc0"
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        1120,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "1451f1a2ebc0cafc9a0e95d65248995884c4430cb6e0f7abf61b9d91c08604bf"
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "sourceRect": [
+        0,
+        1344,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "f0de128b09cf28169bb1fe234981ebdd7efc3bbae44c15fe9ed0f08ae74a8f2d"
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "sourceRect": [
+        253,
+        1344,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "4ef60d5d248598c13ce42f36ddd56713aed1cfe1ce70521560e199121e57e51f"
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "sourceRect": [
+        507,
+        1344,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "18e2cad58ec8748cea1923ceac61927e0555390a74b3814b99503259cfd534de"
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "sourceRect": [
+        760,
+        1344,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "8936f9e37f14a23ccecfb9353e98a58a646cf796dded37a0847c8a24d83e31fc"
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        1344,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "b2b24a7e4750157dc5ce7c674a79cfc5533d4298a3145c7ed988e4a8ea21c685"
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        1344,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "eea73203bf1cb9f9dd87f45895f72d3cd82b5a6ae9e7b74df36a20b2bea2fdc0"
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "sourceRect": [
+        0,
+        1568,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "7094ecb3f6ccd0ea3cdbdbcaf264ae8c0355403d8494d2a3ea4fc971b1fd80df"
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "sourceRect": [
+        253,
+        1568,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "c5663bfc1e154473e41f2da826a9de0f987c02f92d1fe57b361c931562156d68"
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "sourceRect": [
+        507,
+        1568,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "d830b5f403e541434c539687586bc14b32f058d40cc46c4bffeaead76c36541d"
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "sourceRect": [
+        760,
+        1568,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "47b6b304a7b2aa4314d4291b0d56d22f4db464f54ba4d530b18c5d27ba4f4fcf"
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        1568,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "9041bf3155a325eaa999ed99faa4e942fa983e8f08839bf676868699a2ce2071"
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        1568,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "38b85fb72567667a07319ea21320fa74250e99bb84848a9fed5c15078b506ff8"
+    },
+    {
+      "row": 8,
+      "col": 0,
+      "sourceRect": [
+        0,
+        1792,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "77ee5adc807795f6427fe2fdbd41866b6fb792d1453d7676aa46d73104da511c"
+    },
+    {
+      "row": 8,
+      "col": 1,
+      "sourceRect": [
+        253,
+        1792,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "f17904af74268f3a6caafcc8e28b5cec65dcda25d08a6015b82306cb1f274186"
+    },
+    {
+      "row": 8,
+      "col": 2,
+      "sourceRect": [
+        507,
+        1792,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "e96eaa558eb941772a2e170130a5ab44e531d624366a7e4cf4a8fefd6035c490"
+    },
+    {
+      "row": 8,
+      "col": 3,
+      "sourceRect": [
+        760,
+        1792,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "88f658d038ba1ed954bbd03e0e320ee66c73811aba317260c8baf99e13d9cef4"
+    },
+    {
+      "row": 8,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        1792,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "79dbdd428ef62e901bcc5afce034f257cc9c14e988afc1abdfe2096cc19bc2c4"
+    },
+    {
+      "row": 8,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        1792,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "3f9daf8dc313efbc73369ce841a44077e5de169a928f358c0d28be49273e2bae"
+    },
+    {
+      "row": 9,
+      "col": 0,
+      "sourceRect": [
+        0,
+        2016,
+        253,
+        224
+      ],
+      "direction": "DOWN",
+      "sha256": "d4e8f7233bc574ebb2fa2517b504abb3ceeea8966228c3339dd1626f1016fdf3"
+    },
+    {
+      "row": 9,
+      "col": 1,
+      "sourceRect": [
+        253,
+        2016,
+        254,
+        224
+      ],
+      "direction": "DOWN",
+      "sha256": "c9cd99dde83bf55dd39fb4a4f98c2be6a57dd1ee481b643edbbd1aa0bfe5f91b"
+    },
+    {
+      "row": 9,
+      "col": 2,
+      "sourceRect": [
+        507,
+        2016,
+        253,
+        224
+      ],
+      "direction": "DOWN",
+      "sha256": "28d2c877311602b26924d6121485c117c1ef82d8c88fb25555bed1350eeb3674"
+    },
+    {
+      "row": 9,
+      "col": 3,
+      "sourceRect": [
+        760,
+        2016,
+        253,
+        224
+      ],
+      "direction": "DOWN",
+      "sha256": "732ebb2f7f033d34c41317adfd53a932f50c45877b962ae7f10c5837c2e013bb"
+    },
+    {
+      "row": 9,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        2016,
+        254,
+        224
+      ],
+      "direction": "DOWN",
+      "sha256": "9f5e9871b17173803ceae7ab35f90d2a2da0887d4593d33bde36ce7b0e3af84b"
+    },
+    {
+      "row": 9,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        2016,
+        253,
+        224
+      ],
+      "direction": "DOWN",
+      "sha256": "aa06d6330cec88bd307a3c55c7c437bad0c100321e45d307c5a81a4c9254e88e"
+    },
+    {
+      "row": 10,
+      "col": 0,
+      "sourceRect": [
+        0,
+        2240,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "fb34e6d52d7f244d76bf976d717d01db5c84ee7ba7f05e8db72f8ea4c7c34346"
+    },
+    {
+      "row": 10,
+      "col": 1,
+      "sourceRect": [
+        253,
+        2240,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "84161c3537186aac0c747868a79b33c7f118f610b892df8f52777d386ce9b52a"
+    },
+    {
+      "row": 10,
+      "col": 2,
+      "sourceRect": [
+        507,
+        2240,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "65134d38780a235ee6c1934ef3bd4a7d115ae52e6c8b9107d4357a5b98116082"
+    },
+    {
+      "row": 10,
+      "col": 3,
+      "sourceRect": [
+        760,
+        2240,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "696047d0e1decaeaa26284055a6d7dad8023c57c04abd9634e3728e9c0ad58ea"
+    },
+    {
+      "row": 10,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        2240,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "0a3e819c35be9fcb5a5ae8cdcfcf69ea9d2dd7794cd4d1bf3375d1cc491388c6"
+    },
+    {
+      "row": 10,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        2240,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "c0e4f533fe4eb9f33558e7513191a8553e440d46d316686068daba1dd7e67ba8"
+    },
+    {
+      "row": 11,
+      "col": 0,
+      "sourceRect": [
+        0,
+        2464,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "371f695a6c0539d75539fe499bbde263f486925119e5c54bbc045fc7759e6293"
+    },
+    {
+      "row": 11,
+      "col": 1,
+      "sourceRect": [
+        253,
+        2464,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "1770e4af823ac2e86562e0af41639892942ed8e221669b8217ce449d1ee06212"
+    },
+    {
+      "row": 11,
+      "col": 2,
+      "sourceRect": [
+        507,
+        2464,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "d6cb4d2da637f864084c9666ed22814dcb7d891553aed25beda1c92a077318e5"
+    },
+    {
+      "row": 11,
+      "col": 3,
+      "sourceRect": [
+        760,
+        2464,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "002756273c1f937660063e78bcca2122897af9a2938ab9a453439e7a862c5b6e"
+    },
+    {
+      "row": 11,
+      "col": 4,
+      "sourceRect": [
+        1013,
+        2464,
+        254,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "fc0cad89c2ff58de70629e1ec13c43f81d739a89b3c13408295f444aaa8c7363"
+    },
+    {
+      "row": 11,
+      "col": 5,
+      "sourceRect": [
+        1267,
+        2464,
+        253,
+        224
+      ],
+      "direction": "semantic row direction",
+      "sha256": "350bb6f48ca3fe9f195e952439b208f01d8278a1ebc7da8f2026644f3eef28ad"
+    }
+  ],
+  "icons": {
+    "output": "godot/art/skill-icons-v12.png",
+    "count": 8,
+    "source": "contact frame2 of J0/K/L/F rows for each form"
+  }
+}

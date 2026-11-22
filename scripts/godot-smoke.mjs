@@ -1,4 +1,5 @@
 // AI-use disclosure: Codex-authored real Godot WASM/browser checks using native inputs.
+import './qa-runtime.mjs';
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
@@ -126,6 +127,8 @@ try{
   await wait(page,s=>s.waiting_pose==="rest",5000);
   await shot(page,"native-centuries-rest");report.checks.seatedWaiting=await state(page);
   assert.equal(report.checks.seatedWaiting.music,"years");
+  assert(report.checks.seatedWaiting.seated_hip&&Math.abs(report.checks.seatedWaiting.seated_hip.y-348)<=2,"The rendered seated pelvis must touch the actual cushion at348");
+  assert(report.checks.seatedWaiting.king_sprite_path.includes("weary-throne-v12"),"Waiting must retain the actual redesigned seated body");
   if(report.checks.seatedWaiting.hud_visible!==undefined)assert.equal(report.checks.seatedWaiting.hud_visible,false);
   await save();console.log(JSON.stringify({stage:"native Godot UI, story, combat and seated waiting verified",errors:report.errors.length}));
  }

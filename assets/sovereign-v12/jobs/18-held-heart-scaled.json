@@ -1,0 +1,38 @@
+{
+  "index": 18,
+  "id": "held-heart-scaled",
+  "job_id": "22ebc039-a887-49ec-b63e-8adbda6918a3",
+  "selection": "selected",
+  "reason": "Small crouched challenger holds towering ivory king, physical diagonal chest penetration/exit, blood and nova.",
+  "localSource": "assets/sovereign-v12/held-heart-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795327746.675029,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_060906_22ebc039-a887-49ec-b63e-8adbda6918a3.png",
+  "actualProviderParams": {
+    "prompt": "EXACT SIZE RELATIONSHIP: RIGHT actor ivory CAT king is ALMOST TWICE height of LEFT SMALL cat hero. King core148logicalpixels, small hero85logicalpixels. Small hero's HEAD reaches king's WAIST/LOWRIB, not shoulder. Draw a SMALL child-sized PATCHWORK orange/grey armored humanoid cat reaching UP with BOTH PAWS to hold giant king mantle and drive a SOLID physical STEEL sword DIAGONALLY UP through towering king HEART. Blade enters front chest above herohead, exits kingBACK atshoulderlevel, visible metal tip, redblood, mortalhole. King body actually pierced, NOTlightbeam/notfloatingweapon. This original two-actor finale uses referenceivoryking unchangedSHORTflatCATface/whitefur/silverarmor/crimsonobsidianmantle/goldcrown. Exactly6columns2rows=12cells, transparentBG, crisp16bitPIXELsprites32colors. Eachcell logical384x320, KING centeredx192 feet244, SMALL hero centeredx116 feet244. Both SAME groundline, no per-frame rescale. Hero85 includingears, King148 excludingcrown; obvious toweringbossrelativehero. Sequence frames0-2 heroGRABS mantle/wrist andthrustsUP intoheart,3-5physicalbladegoesthroughbloodspraykingarchesback,6-8smallherocontinuesHOLDINGpiercedkingbywrist/mantle,kingwhitepawsclutchherowrist,9-11gold/MAGENTAbloodnova chargesfromwound whilebothstillreadable. No friendlywalkaway, noslash,noincisioncloseupgore. Keep actual bodyweight/contact, kingbucklesagainstblade heldbySMALLhero. Need6completepairsperrow, nooverlap.",
+    "aspect_ratio": "21:9",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "ad59a276-f836-4635-befd-44917acd60fb",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055103_ad59a276-f836-4635-befd-44917acd60fb.png"
+        }
+      }
+    ],
+    "width": 2688,
+    "height": 1152,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

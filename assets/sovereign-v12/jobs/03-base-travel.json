@@ -1,0 +1,38 @@
+{
+  "index": 3,
+  "id": "base-travel",
+  "job_id": "ad59a276-f836-4635-befd-44917acd60fb",
+  "selection": "selected",
+  "reason": "Coherent base idle12/walk12/start6/jump6/dash6/reactions6.",
+  "localSource": "assets/sovereign-v12/base-travel-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795326663.897944,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055103_ad59a276-f836-4635-befd-44917acd60fb.png",
+  "actualProviderParams": {
+    "prompt": "Production sprite atlas for ORIGINAL pixel action game. Preserve reference WINTER TYRANT cat identity: SHORT FLAT FELINE face, broad whisker cheeks, tiny nearly flush black cat nose, short upright triangular CAT ears, white ivory fur, severe red narrow eyes, lean tall angular humanoid torso, silver/champagne armor, tall gold/obsidian crown, crimson lining and obsidian ragged royal mantle, physical dark steel long sword with bright ivory/gold edge. NO canine/wolf/fox snout, no chibi, no bulky cute proportions. Genuine crisp 16-bit pixel sprites, hard flat32color clusters, no painterly blur/3D/soft gradients. Transparent empty background. Strict exactly6 equal columns; rows specified below; every cell SAME dimension, same anatomy/proportions and scale; centered hips horizontal, boots at same baseline88percent cellheight, whole weapon/mantle in cell, no text/gridlines/scenery. Sideview facing LEFT, sword reaches LEFT. Tall standing core excluding crown/cape/sword about46percent cellheight; roomy padding. Every frame physically different, continuous coherent action with drawn paws/hips/shoulders/cloth.\nExactly8rows/48cells. Rows0-1 twelve idle frames continuous breathing, sword held low pointed diagonally left, bright pale forearms/boots, proud weary menacing royal posture. Rows2-3 twelve WALK frames true biped heelplant/down/passing/up cycle, pelvis/shoulder counterrotation, cloak/tail arcs; body size constant, physical sword stays carried. Row4 six startwalk from neutral to stride. Row5 six JUMP from kneecompression/takeoff/tuckedknees/apex/unfold/landing. Row6 six DASH from crouched load through forward long physical sword-carry lunge to recovery; no hologram. Row7 six distinct reactions: guard sword vertical, guard brace, physical hit recoil, compression landing, landing settle, neutral. No magic hand attacks.",
+    "aspect_ratio": "3:4",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "561ac7dc-bfb9-44e6-8caf-1ce03eef016e",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_054233_561ac7dc-bfb9-44e6-8caf-1ce03eef016e.png"
+        }
+      }
+    ],
+    "width": 1744,
+    "height": 2336,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

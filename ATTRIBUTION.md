@@ -311,3 +311,18 @@ Codex authored the finite Pressure system, position-bound echoes, gravity intera
 ## King-kit rollback
 
 Codex restored live royal combat art and effects from the previously attributed v7/v9/v10 sheets. The separately generated v11 visitor gaits remain active; the rejected v11 royal-magic/travel assets remain historical provenance and are no longer selected for the live king. No new image, music or sound generation/import was performed for this rollback. See docs/king-kit-revert.md.
+
+## Winter tyrant sprite and final-encounter revision v12
+
+Codex authored the shared body/contact geometry, animation timelines, classic-kit presentation integration, final-fight escalation and verification. The user requested a menacing, high-contrast immortal with a physically changed floating form and a substantially harder last challenger. Existing music, Foley, visitor art and environments retain their earlier credits.
+
+| Asset or source | Creator and use | Provenance |
+| --- | --- | --- |
+| Three original king concept iterations | Higgsfield GPT Image2.6, prompted and reviewed by Codex; winter tyrant selected | assets/sovereign-v12/manifest.json and per-source specifications |
+| Base travel, preparations, three sword combos and commands | Original Higgsfield sprite sources; Codex hard-alpha, finite-palette native pixel export | assets/sovereign-v12/ATTRIBUTION.md, source job receipts and geometry reports |
+| Air travel, preparations, three independent sword combos and commands | Original Higgsfield sprite sources with opened armor, crown fragments and crimson mantle wings | assets/sovereign-v12/ATTRIBUTION.md and manifest.json |
+| Weary throne, physical transformation, coronation and held-heart defeat | Original Higgsfield sources maintaining the selected ivory feline identity and relative scale | assets/sovereign-v12/ATTRIBUTION.md and measured scene anchors |
+| Separate base/air sword and magic effects | Original Higgsfield source sprites, six motifs per form; Codex pixel export | assets/sovereign-v12/manifest.json and export recipes |
+| Rejected layout, transformation and scale iterations | Retained for review; excluded from active runtime selection | assets/sovereign-v12/manifest.json |
+
+Unlimited eligibility was checked before generation and used explicitly. No new third-party character pack or commercial recording is distributed. Full prompts, source URLs, job IDs and SHA-256 hashes distinguish generated sources from processed runtime atlases. QA contact sheets are review composites of these attributed sprites and the existing attributed arena.

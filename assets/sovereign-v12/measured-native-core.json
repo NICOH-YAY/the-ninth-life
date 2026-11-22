@@ -1,0 +1,68 @@
+{
+  "base-travel:0": {
+    "furTop": 136,
+    "sole": 281,
+    "coreHeight": 146,
+    "faceBounds": [
+      140,
+      136,
+      28,
+      28
+    ]
+  },
+  "air-travel-opened:0": {
+    "furTop": 114,
+    "sole": 281,
+    "coreHeight": 168,
+    "faceBounds": [
+      142,
+      114,
+      32,
+      26
+    ]
+  },
+  "metamorphosis:0": {
+    "furTop": 142,
+    "sole": 281,
+    "coreHeight": 140,
+    "faceBounds": [
+      150,
+      142,
+      26,
+      28
+    ]
+  },
+  "metamorphosis:11": {
+    "furTop": 110,
+    "sole": 281,
+    "coreHeight": 172,
+    "faceBounds": [
+      142,
+      110,
+      24,
+      28
+    ]
+  },
+  "coronation:11": {
+    "furTop": 136,
+    "sole": 281,
+    "coreHeight": 146,
+    "faceBounds": [
+      144,
+      136,
+      26,
+      30
+    ]
+  },
+  "held-heart:3": {
+    "furTop": 98,
+    "sole": 245,
+    "coreHeight": 148,
+    "faceBounds": [
+      174,
+      98,
+      32,
+      26
+    ]
+  }
+}

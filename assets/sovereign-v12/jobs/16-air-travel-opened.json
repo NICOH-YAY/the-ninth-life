@@ -1,0 +1,38 @@
+{
+  "index": 16,
+  "id": "air-travel-opened",
+  "job_id": "022cede2-e1a5-4c06-a6fa-4ea33691896d",
+  "selection": "selected",
+  "reason": "Opened chest, crown shards, wide crimson mantle wings and true hanging-leg hover.",
+  "localSource": "assets/sovereign-v12/air-travel-opened-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795326868.844725,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055428_022cede2-e1a5-4c06-a6fa-4ea33691896d.png",
+  "actualProviderParams": {
+    "prompt": "Create a radically ASCENDED second-form variant of reference ivory CAT tyrant. This is NOT merely the same king hovering. Entire chest SILVER ARMOR OPEN into FOUR separated champagne rib plates around a bright MAGENTA/ivory burning hollow chest; WHITE bare feline hands extended; CROWN BROKEN into SEVEN visibly FLOATING gold/obsidian shards above head. Cloak physically unfolds into TWO MASSIVE jagged crimson/obsidian CLOTH WINGS extending left and right above elbows, narrow torn streamers falling below. Head stays SHORT FLAT WHITE CAT FACE, broadwhisker cheeks, littleblacknose, two shortUPRIGHTtriangularears, redsevereeyes. Arms/legs longer/leaner, hanging armored boots with pointedtoes, long downwardwhite tail. Still original humanoid CAT, ONLY TWO arms, notwolf/monster/skeleton. Physical longsteelSword with whitegold edge always inonepaw, angled LOWLEFT and tip below bootline. AllmagicMAGENTA/ivory/GOLD against deepcrimson/obsidian, NOTcyan/teal. Draw genuine HARD pixelclusters32colors, flat16bit nativeSprite notpainting/3D. Transparent background, strict6cols6rows, equalsquarecells. Corebody54percent ofcellheight excludingcrown/wings/sword, footanchorcenter88percent, wholewings/swordinsidecell. Rows0-1 twelve actual hoveringIDLEframes breathing/splitribs/crownfloat/clothflutter, BOTH boots dangle. Rows2-3 twelve GLIDEframes torsoleansLEFT, mantlewingsstreamRIGHT, looselyhangingfeet trail, nofootstep/standingpose. Row4six hoveringDASH coil/release/recovery poses. Row5six swordguard/hitrecoilposes. Need RADICALLYOPEN crown/armor/wings inEVERYframe, strongdistinctsilhouette from original baseking.",
+    "aspect_ratio": "1:1",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "561ac7dc-bfb9-44e6-8caf-1ce03eef016e",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_054233_561ac7dc-bfb9-44e6-8caf-1ce03eef016e.png"
+        }
+      }
+    ],
+    "width": 2048,
+    "height": 2048,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

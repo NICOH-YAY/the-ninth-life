@@ -1,4 +1,5 @@
 // AI-use disclosure: Codex-authored actual Godot keyboard-input kinetic verification.
+import './qa-runtime.mjs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';

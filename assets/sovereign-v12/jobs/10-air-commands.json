@@ -1,0 +1,38 @@
+{
+  "index": 10,
+  "id": "air-commands",
+  "job_id": "0b1cad18-7b19-4a9b-812a-722f8f51145c",
+  "selection": "selected",
+  "reason": "Crownfall, Undertow and Last Dominion distinct twelve-frame commands.",
+  "localSource": "assets/sovereign-v12/air-commands-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795327243.510003,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_060043_0b1cad18-7b19-4a9b-812a-722f8f51145c.png",
+  "actualProviderParams": {
+    "prompt": "Production sprite atlas for ORIGINAL pixel action game. Preserve reference WINTER TYRANT cat identity: SHORT FLAT FELINE face, broad whisker cheeks, tiny nearly flush black cat nose, short upright triangular CAT ears, white ivory fur, severe red narrow eyes, lean tall angular humanoid torso, silver/champagne armor, tall gold/obsidian crown, crimson lining and obsidian ragged royal mantle, physical dark steel long sword with bright ivory/gold edge. NO canine/wolf/fox snout, no chibi, no bulky cute proportions. Genuine crisp 16-bit pixel sprites, hard flat32color clusters, no painterly blur/3D/soft gradients. Transparent empty background. Strict exactly6 equal columns; rows specified below; every cell SAME dimension, same anatomy/proportions and scale; centered hips horizontal, boots at same baseline88percent cellheight, whole weapon/mantle in cell, no text/gridlines/scenery. Sideview facing LEFT, sword reaches LEFT. Tall standing core excluding crown/cape/sword about46percent cellheight; roomy padding. Every frame physically different, continuous coherent action with drawn paws/hips/shoulders/cloth.\nExactly6rows THREE12frame ASCENDED royal commands each2rows; frames0-4tell,5-7release,8-11recover. Same tall ivory shortfaced cat, open silver ribarmor, fractured crown, warm magenta/gold chest, two ragged crimson/obsidian wingcape panels, TWO arms only, dangling legs. Rows0-1 CROWNFALL: sword rises straight above crown like execution command, king sharply points/pulls sword DOWN, bright physical miniature steel blades begin falling around him; body commander posture NOT slash. Rows2-3 UNDERTOW: BOTH arms and cloak WIDE then sweep strongly INWARD across chest, sword and white claw converge, cloth bends inward; true two-arm embrace force not beam. Rows4-5 LASTDOMINION: king opens TWO HUGE ragged clothwing panels widest eclipse silhouette, crownfragments spread, exposed ivory hands and physical sword high, bright gold/MAGENTA radial crown release, exhausted hanging-body recovery. Three completely distinct body/crown/cape shapes.",
+    "aspect_ratio": "1:1",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "022cede2-e1a5-4c06-a6fa-4ea33691896d",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055428_022cede2-e1a5-4c06-a6fa-4ea33691896d.png"
+        }
+      }
+    ],
+    "width": 2048,
+    "height": 2048,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

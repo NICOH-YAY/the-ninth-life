@@ -1,0 +1,38 @@
+{
+  "index": 1,
+  "id": "concept-bone-regent",
+  "job_id": "6d226e02-0087-458a-8bf0-83a4c4d28cdc",
+  "selection": "concept-only",
+  "reason": "Ancient bone alternate; C selected for cleaner feline face and silver contrast.",
+  "localSource": "assets/sovereign-v12/concept-bone-regent-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795325991.418077,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_053951_6d226e02-0087-458a-8bf0-83a4c4d28cdc.png",
+  "actualProviderParams": {
+    "prompt": "Original menacing immortal CAT KING character concept for a darkgothic side-view PIXEL ART actiongame. True professional hard-square pixelclusters, limited32color palette, no smoothpainting/antialiasing/3Drender. Tall ANGULAR lean humanoid feline proportions about5heads high, severe narrow luminous eyes, short upright triangular CAT ears, short flat CAT muzzle, whiskers; absolutelynotdog/wolf,longsnout,bulkychibi,cutehousecat. Royal sharp brokenpointcrown, long raggedregalmantle, long physicalsteelSWORD, clawedgauntletsandboots. Stronglight/darkseparation thatreadsagainstDARKTEALarena: dominantPALEIVORYFUR/brightSILVERarmor, deepCRIMSONandOBSIDIANcloth, thinbrightivory/goldedge. FaceLEFT. Transparentbackground, no scenery/labels/text/grid/largeopaqueglows. ShowTHREE fullbodyposes acrossimage in equalpanels: severe regalneutralwithswordcarriedlow; deliberatewalkingstridewithcloaklag; loadedtwo-pawoverheadswordpose. Sameexactbody/wardrobeidentityacrosspanels, fullweaponandtailpadding. ThisisBOSS-SCALEmonarch, visitorsshouldfeelhalfheight; bodymustremainclearlycatandnotknighthelmet-only. DesignB BONE REGENT: coolSILVERfurandpalechampagneBONEarmor sculptedlikeancientroyalribcarapace, thinblackjointgaps, warmwhiteface withveryshortmuzzleandBLACKinnercatears. LongdeepCRIMSONvelvetmantle heavilytornattwoasymmetricaltails, obsidianunderlayer, narrowivory/goldrim. Serratedhighcrowninbone/gold, singlewhiteeyeandfaintrubyscar, longbroadivorysteelSwordwithblackhilt. Restrainedrigidregalancienttyrant, no skullhumanmask,nohorns.",
+    "aspect_ratio": "3:2",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "13cf3b8c-deb3-4980-be07-707400612d7c",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261120_045603_13cf3b8c-deb3-4980-be07-707400612d7c.png"
+        }
+      }
+    ],
+    "width": 2048,
+    "height": 1360,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

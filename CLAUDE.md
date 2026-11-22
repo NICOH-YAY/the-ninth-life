@@ -10,6 +10,8 @@ This is Nicoh Koehly's (`nicoh-yay`) final project for COMS E6998 sec 014, AI in
 @CONFIG.md
 @PLAN.md
 
+Current sovereign presentation and final-fight revision: @docs/sovereign-v12.md and @docs/last-reckoning.md supersede conflicting king size, animation and contact estimates. The restored sword-kit rules remain; there is no Pressure reserve or oath bargain. See @docs/sovereign-v12-qa.md for evidence.
+
 Current king-kit rollback: @docs/king-kit-revert.md restores the previous sword/base and floating-area kits. No Pressure or dialogue stat bargain remains. Visitor v11 gaits, entrances and personal dialogue are retained.
 
 Historical magic/locomotion correction: @docs/sovereign-magic.md replaces the v10 oath and king kit. No dialogue choice changes combat stats. The king uses one finite Pressure reserve, bodily combos, positional echoes, gravity and exposed reserve releases. Each visitor has a separately authored gait and synchronized entrance handoff.

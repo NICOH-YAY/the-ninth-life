@@ -1,0 +1,38 @@
+{
+  "index": 14,
+  "id": "held-heart-initial",
+  "job_id": "546f7a1e-67d4-4bb3-be1f-d96be094e473",
+  "selection": "rejected",
+  "reason": "Physical stab worked but hero about78percent of king height; replaced for boss scale.",
+  "localSource": "assets/sovereign-v12/held-heart-large-hero-rejected-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795327599.850532,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_060639_546f7a1e-67d4-4bb3-be1f-d96be094e473.png",
+  "actualProviderParams": {
+    "prompt": "Production sprite atlas for ORIGINAL pixel action game. Preserve reference WINTER TYRANT cat identity: SHORT FLAT FELINE face, broad whisker cheeks, tiny nearly flush black cat nose, short upright triangular CAT ears, white ivory fur, severe red narrow eyes, lean tall angular humanoid torso, silver/champagne armor, tall gold/obsidian crown, crimson lining and obsidian ragged royal mantle, physical dark steel long sword with bright ivory/gold edge. NO canine/wolf/fox snout, no chibi, no bulky cute proportions. Genuine crisp 16-bit pixel sprites, hard flat32color clusters, no painterly blur/3D/soft gradients. Transparent empty background. Strict exactly6 equal columns; rows specified below; every cell SAME dimension, same anatomy/proportions and scale; centered hips horizontal, boots at same baseline88percent cellheight, whole weapon/mantle in cell, no text/gridlines/scenery. Sideview facing LEFT, sword reaches LEFT. Tall standing core excluding crown/cape/sword about46percent cellheight; roomy padding. Every frame physically different, continuous coherent action with drawn paws/hips/shoulders/cloth.\nExactly2rows6cols12frames, eachcell WIDE384by320 logical. TWO ACTORS facing eachother, same ivory WINTERTYRANT king148core at x192 and smaller PATCHWORK orange/grey scarred CAT knight85core atx116 LEFT ofking, bothfeet244of320height. Frames0-2 smallhero seizes kingarmor/mantle withleftpaw and drives SOLID STEEL light-edged sword through king HEART/CHEST; frames3-5 visiblebladepenetratesfront/exitsback, red BLOOD spray and dark mortalhole, king arches/buckles, smallhero bodilyHOLDS king against actualblade; frames6-8 kingcontinuesHELD atheart, whitepawsclutchherowrist, bloodwoundvisiblyopen, crownfractures chestcharges; frames9-11 escalating blood/goldMAGENTAnova charge around stillpiercedheldbody, lastframeburstbutactorsstillreadable. Physical steelweapon notlightbeam, felinepawscontactrealbodies, no slash/no friendlywalkaway. No scenery/background.",
+    "aspect_ratio": "21:9",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "ad59a276-f836-4635-befd-44917acd60fb",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055103_ad59a276-f836-4635-befd-44917acd60fb.png"
+        }
+      }
+    ],
+    "width": 2688,
+    "height": 1152,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

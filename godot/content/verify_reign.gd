@@ -108,7 +108,7 @@ func power_case(index: int, ultimate: bool, probe_contact: bool) -> Dictionary:
         for h in initial.hazards:
             actors[h.memory_actor]=true
             check(h.body_visible and not str(h.memory_actor).is_empty(),"Patchwork must call actual remembered cat bodies.")
-        check(actors.size()==(3 if ultimate else 2),"The last life must sequence distinct remembered identities.")
+        check(actors.size()==(9 if ultimate else 3),"The last life must sequence distinct remembered identities.")
     var active_seen: bool=false
     var recovery_seen: bool=false
     var maximum_y: float=0
@@ -121,7 +121,7 @@ func power_case(index: int, ultimate: bool, probe_contact: bool) -> Dictionary:
         var debug: Dictionary=game.powers.debug_state()
         if probe_contact:
             for h in debug.hazards:
-                if h.real and (h.active or h.tell<=0.035):
+                if h.real and (h.active or h.tell>0 and h.tell<=0.035):
                     game.boss.x=h.x;game.boss.y=h.y;break
         else:
             game.boss.x=950;game.boss.y=400
@@ -139,12 +139,12 @@ func power_case(index: int, ultimate: bool, probe_contact: bool) -> Dictionary:
             interleaved=interleaved or game.enemy.strikes>0
         if not game.powers.busy():break
     check(not interleaved,"Power commitment must not interleave ordinary weapon strikes.")
-    var expected: float=game.enemy.max*(0.045 if ultimate else 0.018)
+    var expected: float=game.enemy.max*((0.025 if ultimate else 0.012) if index==8 else (0.045 if ultimate else 0.018))
     check(active_seen and recovery_seen and not game.powers.busy(),"Every innate/ultimate must finish active danger and bounded recovery.")
     check(is_equal_approx(start_hp-game.enemy.hp,expected) and game.enemy.cost_paid>0,"Every real cast must pay its own nonlethal health sacrifice.")
     check(recovery_start>=0 and elapsed-recovery_start>=1.05,"A paid power must leave at least a meaningful one-second recovery opening.")
     check((game.boss.hp<boss_hp) if probe_contact else is_equal_approx(game.boss.hp,boss_hp),"Real hazard contact must hurt; moving outside the full hurt bounds must avoid it.")
-    if ultimate:check(not game.powers.can_ultimate() and not game.powers.cast(true),"An ultimate must not repeat during the same life.")
+    if ultimate:check(not game.powers.can_ultimate() and not game.powers.cast(true),"A visitor ultimate cannot immediately repeat; the final visitor additionally requires a later threshold and spacing.")
     if index==6:check(maximum_x-minimum_x>60,"The real historical body must physically cross the locked target lane.")
     if index==8:check(game.boss.bound>0 if probe_contact else game.boss.bound==0,"The first memory must apply its binding status only on real contact.")
     if index==3:check(maximum_y>=120,"Stored Fall must physically lift and dive the enemy body.")

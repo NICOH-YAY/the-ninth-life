@@ -1,0 +1,38 @@
+{
+  "index": 2,
+  "id": "concept-winter-tyrant",
+  "job_id": "561ac7dc-bfb9-44e6-8caf-1ce03eef016e",
+  "selection": "selected-reference",
+  "reason": "Selected by root visual review; short flat feline face and readable ivory/crimson contrast.",
+  "localSource": "assets/sovereign-v12/concept-winter-tyrant-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795326153.123888,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_054233_561ac7dc-bfb9-44e6-8caf-1ce03eef016e.png",
+  "actualProviderParams": {
+    "prompt": "Original menacing immortal CAT KING character concept for a darkgothic side-view PIXEL ART actiongame. True professional hard-square pixelclusters, limited32color palette, no smoothpainting/antialiasing/3Drender. Tall ANGULAR lean humanoid feline proportions about5heads high, severe narrow luminous eyes, short upright triangular CAT ears, short flat CAT muzzle, whiskers; absolutelynotdog/wolf,longsnout,bulkychibi,cutehousecat. Royal sharp brokenpointcrown, long raggedregalmantle, long physicalsteelSWORD, clawedgauntletsandboots. Stronglight/darkseparation thatreadsagainstDARKTEALarena: dominantPALEIVORYFUR/brightSILVERarmor, deepCRIMSONandOBSIDIANcloth, thinbrightivory/goldedge. FaceLEFT. Transparentbackground, no scenery/labels/text/grid/largeopaqueglows. ShowTHREE fullbodyposes acrossimage in equalpanels: severe regalneutralwithswordcarriedlow; deliberatewalkingstridewithcloaklag; loadedtwo-pawoverheadswordpose. Sameexactbody/wardrobeidentityacrosspanels, fullweaponandtailpadding. ThisisBOSS-SCALEmonarch, visitorsshouldfeelhalfheight; bodymustremainclearlycatandnotknighthelmet-only. DesignC WINTER TYRANT: starkSNOWWHITEfelinefur, coldwhitesilverarmorwithsharpangularshoulders, smallseverecatface brightagainstablackraisedcollar, deepviolet/crimsonroyalmantlelinedinoldgold, longthinwhitetail. LacqueredOBSIDIANcrownwithrazor-goldtips andbrightredroyaleye-likegem. LongslenderphysicalgreatswordBLACKSTEELwithbrilliantivorycuttingedge andcrimsonclothhiltwrap. Severeominousregalsilhouette, disproportionallylongforearmsbutonlyTWOarms, notmonsterwingsyet. Critical felineface correction: verySHORT FLAT CAT NOSE, broadcheeksandwhiskermuzzlepads likea BritishShorthair/snowleopard, littleblacktrianglenosenearlyflushwithface, NO longprojectingmuzzle/nosebridge/fox/wolfhead. Menacecomesfromseverenarroweyes/crown/posture, notcaninesnout.",
+    "aspect_ratio": "3:2",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "13cf3b8c-deb3-4980-be07-707400612d7c",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261120_045603_13cf3b8c-deb3-4980-be07-707400612d7c.png"
+        }
+      }
+    ],
+    "width": 2048,
+    "height": 1360,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

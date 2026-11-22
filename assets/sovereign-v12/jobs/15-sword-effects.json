@@ -1,0 +1,46 @@
+{
+  "index": 15,
+  "id": "sword-effects",
+  "job_id": "38b2fa2f-8d7e-40cd-a6f8-f4463a531b44",
+  "selection": "selected",
+  "reason": "Twelve semantic six-frame sword-effect rows, two forms.",
+  "localSource": "assets/sovereign-v12/sword-effects-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795327663.236004,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_060743_38b2fa2f-8d7e-40cd-a6f8-f4463a531b44.png",
+  "actualProviderParams": {
+    "prompt": "Production sprite atlas for ORIGINAL pixel action game. Preserve reference WINTER TYRANT cat identity: SHORT FLAT FELINE face, broad whisker cheeks, tiny nearly flush black cat nose, short upright triangular CAT ears, white ivory fur, severe red narrow eyes, lean tall angular humanoid torso, silver/champagne armor, tall gold/obsidian crown, crimson lining and obsidian ragged royal mantle, physical dark steel long sword with bright ivory/gold edge. NO canine/wolf/fox snout, no chibi, no bulky cute proportions. Genuine crisp 16-bit pixel sprites, hard flat32color clusters, no painterly blur/3D/soft gradients. Transparent empty background. Strict exactly6 equal columns; rows specified below; every cell SAME dimension, same anatomy/proportions and scale; centered hips horizontal, boots at same baseline88percent cellheight, whole weapon/mantle in cell, no text/gridlines/scenery. Sideview facing LEFT, sword reaches LEFT. Tall standing core excluding crown/cape/sword about46percent cellheight; roomy padding. Every frame physically different, continuous coherent action with drawn paws/hips/shoulders/cloth.\nThis sheet ONLY detached original pixel SWORD VFX objects, NOcharacters. Exactly6cols12rows, eachcell squareequal. SIXframes finite buildup/impact/fade perrow. Rows0-5 BASEeffects:0wide ivory/gold low horizontal steelcut arc with small physical swordstreaks;1rising gold/crimson fan;2overhead descending bright swordcut sparks;3thin physical brightsteel thrusttrailline;4DOWN crownweight chains/runes point towardground gold/crimson;5forwardPROCESSION ofthree spectral royal SWORDS. Rows6-11 AIR:6LOW descending MAGENTA/ivory sword crescent;7rising fracturedcrown swordfan gold;8overhead jagged magenta/gold bladeslam;9FALLING PHYSICAL brightsteel swordrain verticalthreeblades;10INWARD two opposing crescentblades/clothcurl;11WIDE ECLIPSECROWN corona sharpgoldspikes magenta/crimson shadowwings. Vibrant warm MAGENTA/ivory/gold visible on darkteal, transparent. Hard pixelobjects notsolidrectangle or genericblur. Groundfields baseline88percent cellheight, actualblade arcs center.",
+    "aspect_ratio": "9:16",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "ad59a276-f836-4635-befd-44917acd60fb",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055103_ad59a276-f836-4635-befd-44917acd60fb.png"
+        }
+      },
+      {
+        "role": "image",
+        "data": {
+          "id": "022cede2-e1a5-4c06-a6fa-4ea33691896d",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055428_022cede2-e1a5-4c06-a6fa-4ea33691896d.png"
+        }
+      }
+    ],
+    "width": 1520,
+    "height": 2688,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}

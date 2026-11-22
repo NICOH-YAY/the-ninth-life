@@ -2,8 +2,10 @@
 extends Node2D
 const Rules = preload("res://combat_rules.gd")
 const Actor = preload("res://actor_view.gd")
+const Geometry = preload("res://combat_geometry.gd")
 const FLOOR = 464.0
-const THRONE = Vector2(885,384)
+# The new seated pelvis is40px above the paw anchor; the real cushion isy348.
+const THRONE = Vector2(885,388)
 var tell_markers:Array=[]
 var spirits_released=0
 var ui
@@ -307,7 +309,7 @@ func _opening() -> void:
     _fx(4,Vector2(690,FLOOR-60),270,0.7,"nova")
     audio.sfx("magic")
     finisher.position=Vector2(700,FLOOR)
-    finisher.offset=Vector2(0,-58)
+    finisher.offset=Actor.coronation_floor_offset()
     for n in range(12):
         finisher.texture=Actor.coronation_texture(n)
         if n==7:
@@ -664,20 +666,38 @@ func _player_step(i:Dictionary,dt:float) -> void:
 
 # Grounded overlapping bodies have mass. Explicit mobility, height and phase-pass
 # cross the pushbox; simply walking into a shield does not turn into a free flank.
+func _boss_hurtbox() -> Rect2:
+    return Geometry.body(boss,"ascended" if phase==2 else "king")
+
+func _enemy_hurtbox() -> Rect2:
+    return Geometry.body(enemy,Rules.LIVES[life])
+
+func _boss_overlaps_hazard(item:Dictionary) -> bool:
+    return Geometry.overlaps(_boss_hurtbox(),Geometry.hazard(item))
+
+func _enemy_attack_rect(spec:Dictionary,direction:float) -> Rect2:
+    return Geometry.enemy_attack(enemy,spec,direction)
+
+func _royal_attack_rect(id:String,combo:int=0) -> Rect2:
+    return Geometry.royal_attack(boss,phase,id,combo)
+
 func _body_spacing() -> void:
     if mode!="fight" or boss.is_empty() or enemy.is_empty():return
     if boss.dash>0 or enemy.state in ["dash","evade"]:return
     if not move.is_empty() and move.id=="throw" and move.phase==1 and move.stage=="active":return
-    var overlap_height:float=minf(boss.y+95.0,enemy.y+Actor.body_height(Rules.LIVES[life]))-maxf(boss.y,enemy.y)
+    var royal_rect:Rect2=_boss_hurtbox()
+    var visitor_rect:Rect2=_enemy_hurtbox()
+    var overlap_height:float=minf(royal_rect.end.y,visitor_rect.end.y)-maxf(royal_rect.position.y,visitor_rect.position.y)
     if overlap_height<10.0:return
     var dx:float=boss.x-enemy.x
-    var overlap:float=44.0-absf(dx)
+    var body_width:float=(royal_rect.size.x+visitor_rect.size.x)*0.5
+    var overlap:float=body_width-absf(dx)
     if overlap<=0:return
     var side:float=signf(dx) if absf(dx)>0.01 else -float(boss.facing)
     var royal_share:float=0.85 if life==5 else 0.65 if life in [2,8] else 0.45 if life==0 else 0.55
     boss.x=clampf(boss.x+side*overlap*royal_share,48,912)
     enemy.x=clampf(enemy.x-side*overlap*(1.0-royal_share),30,930)
-    var remainder:float=44.0-absf(boss.x-enemy.x)
+    var remainder:float=body_width-absf(boss.x-enemy.x)
     if remainder>0:
         boss.x=clampf(boss.x+side*remainder,48,912)
     if boss.vx*side<0:boss.vx*=0.45
@@ -758,8 +778,9 @@ func _move_step(dt:float) -> void:
         if move.id not in ["nova","reap"] or phase==1 and move.id=="reap":
             var effect=_royal_fx(move.id,Vector2(move.target if move.id=="reap" else boss.x+move.direction*75,FLOOR-boss.y-65),phase)
             if move.id=="cleave":
-                effect.flip_v=move.combo==1
-                effect.rotation=deg_to_rad((-30 if move.combo==1 else 36 if move.combo==2 else 0)*move.direction)
+                # Each new row already draws its own rising/downward arc.
+                effect.flip_v=false
+                effect.rotation=0.0
                 effects[-1].velocity=Vector2(move.direction*(160 if move.combo<2 else 250),-80 if move.combo==1 else 70 if move.combo==2 else 0)
             audio.sfx("sword" if phase==1 else "magic")
     if move.stage=="active":
@@ -771,18 +792,17 @@ func _active_hit() -> void:
     var id:String=move.id
     var damage:float=move.spec.damage
     if id=="cleave":
-        var ranges=[166.0,185.0,218.0] if phase==1 else [212.0,248.0,290.0]
-        if not move.hit and (enemy.x-boss.x)*move.direction>-24 and absf(enemy.x-boss.x)<ranges[move.combo] and absf(enemy.y-boss.y)<(150 if move.combo==1 else 120):
+        if not move.hit and Geometry.overlaps(_royal_attack_rect(id,move.combo),_enemy_hurtbox()):
             _hit_enemy(damage,id)
             if move.combo==1:enemy.vy=maxf(enemy.vy,320.0) if enemy.state=="hurt" else enemy.vy
             elif move.combo==2 and enemy.state=="hurt":enemy.knock=move.direction*540.0
             move.hit=true
         if phase==2 and move.spawned==0:
             move.spawned=1
-            _fx(2,Vector2(boss.x,FLOOR-boss.y-50),220+move.combo*50,0.36,"royal")
+            _fx(move.combo,Vector2(boss.x,FLOOR-boss.y-50),270+move.combo*50,0.36,"king_air_v12",move.direction)
     elif id=="throw":
         if phase==1:
-            if not move.hit and (enemy.x-boss.x)*move.direction>-20 and absf(enemy.x-boss.x)<230 and absf(enemy.y-boss.y)<72:
+            if not move.hit and Geometry.overlaps(_royal_attack_rect(id),_enemy_hurtbox()):
                 move.hit=true
                 _hit_enemy(damage,id)
         else:
@@ -795,7 +815,7 @@ func _active_hit() -> void:
         if phase==1:
             if move.spawned==0:
                 move.spawned=1
-                if absf(enemy.x-move.target)<88 and enemy.y<72:
+                if Geometry.overlaps(Geometry.zone(move.target,176.0,0.0,72.0),_enemy_hurtbox()):
                     var before:float=enemy.hp
                     _hit_enemy(damage,id)
                     if enemy.hp<before and enemy.state=="hurt":
@@ -805,7 +825,7 @@ func _active_hit() -> void:
                 var x:float=move.marks[move.spawned]
                 move.spawned+=1
                 _royal_fx("reap",Vector2(x,FLOOR-65),2)
-            if not move.hit and absf(enemy.x-boss.x)<310 and enemy.y<164:
+            if not move.hit and Geometry.overlaps(Geometry.zone(boss.x,620.0,0.0,164.0),_enemy_hurtbox()):
                 _hit_enemy(damage,id)
                 enemy.knock=signf(boss.x-enemy.x)*500
                 enemy.vy=260.0
@@ -814,15 +834,15 @@ func _active_hit() -> void:
         while move.spawned<3 and move.t>=move.spawned*0.14:
             var x:float=move.marks[move.spawned]
             move.spawned+=1
-            _royal_fx("cleave",Vector2(x,FLOOR-65),1)
-            if absf(enemy.x-x)<104 and enemy.y<130:_hit_enemy(damage,id)
+            _royal_fx("nova",Vector2(x,FLOOR-65),1)
+            if Geometry.overlaps(Geometry.zone(x,208.0,0.0,130.0),_enemy_hurtbox()):_hit_enemy(damage,id)
     else:
         var radius:float=520*minf(1,move.t/move.spec.active)
         if move.spawned<int(move.t*20)+1:
             move.spawned+=1
-            _fx(4,Vector2(boss.x-radius,FLOOR-55),180,0.30,"nova",-1)
-            _fx(4,Vector2(boss.x+radius,FLOOR-55),180,0.30,"nova",1)
-        if not move.hit and absf(absf(enemy.x-boss.x)-radius)<64 and enemy.y<130:
+            _fx(5,Vector2(boss.x-radius,FLOOR-55),240,0.30,"king_air_v12",-1)
+            _fx(5,Vector2(boss.x+radius,FLOOR-55),240,0.30,"king_air_v12",1)
+        if not move.hit and (Geometry.overlaps(Geometry.zone(boss.x-radius,128.0,0.0,145.0),_enemy_hurtbox()) or Geometry.overlaps(Geometry.zone(boss.x+radius,128.0,0.0,145.0),_enemy_hurtbox())):
             _hit_enemy(damage,id);move.hit=true
 
 func _hit_enemy(damage:float,id:String,origin_x:float=NAN) -> void:
@@ -900,10 +920,11 @@ func _enemy_step(dt:float) -> void:
             var melee:Dictionary=Rules.MELEE[life]
             audio.sfx(_weapon_sound())
             _fx(maxi(0,life-1),Vector2(enemy.x+enemy.attack_dir*60,FLOOR-enemy.y-40),140,0.22,"visitor",int(enemy.attack_dir))
-            if absf(enemy.x-boss.x)<melee.reach+72 and (boss.x-enemy.x)*enemy.attack_dir>-16 and absf(enemy.y-boss.y)<melee.height:
+            if Geometry.overlaps(_enemy_attack_rect(melee,enemy.attack_dir),_boss_hurtbox()):
                 _hurt_boss(enemy.damage*1.45,false,melee)
         return
     var mobility:Dictionary=Rules.MOBILITY[life]
+    var final_risen:bool=life==8 and int(enemy.get("final_phase",1))==2
     if enemy.kneel>0:return
     enemy.ability_cd-=dt
     if enemy.state not in ["hurt","parried","contact","backoff","evade","dash"] and enemy.windup<=0:
@@ -923,10 +944,10 @@ func _enemy_step(dt:float) -> void:
         return
     if enemy.state=="dash":
         enemy.t-=dt
-        enemy.x=clampf(enemy.x+enemy.dash_dir*mobility.speed*dt,32,928)
+        enemy.x=clampf(enemy.x+enemy.dash_dir*mobility.speed*(1.08 if final_risen else 1.0)*dt,32,928)
         if int(combat_clock*24)!=int((combat_clock-dt)*24):_trail(visitor,Rules.COLORS[life])
         if enemy.t<=0 or (absf(enemy.x-boss.x)<80 and life not in [3,6]):
-            enemy.state="attack";enemy.windup=0.0;enemy.chain_left=mobility.chain
+            enemy.state="attack";enemy.windup=0.0;enemy.chain_left=int(Rules.FINAL_PROFILE.phase_two_chain) if final_risen else mobility.chain
             enemy.stagger_lock=maxf(enemy.stagger_lock,0.25)
     elif enemy.state=="backoff":
         enemy.t-=dt
@@ -936,7 +957,7 @@ func _enemy_step(dt:float) -> void:
         enemy.decision-=dt
         if enemy.decision<=0:
             enemy.state="attack";enemy.windup=0.0
-            enemy.chain_left=mobility.chain
+            enemy.chain_left=int(Rules.FINAL_PROFILE.phase_two_chain) if final_risen else mobility.chain
     elif enemy.state=="attack":
         var melee:Dictionary=Rules.MELEE[life]
         var delta_x:float=boss.x-enemy.x
@@ -947,7 +968,7 @@ func _enemy_step(dt:float) -> void:
         elif enemy.ability_t<=0:
             if enemy.windup<=0:
                 var target:float=boss.x-side*(34+melee.reach*0.42)
-                enemy.x=move_toward(float(enemy.x),target,enemy.speed*(1.15 if enemy.blood_boost>0 else 1.0)*1.25*dt)
+                enemy.x=move_toward(float(enemy.x),target,(Rules.FINAL_PROFILE.phase_two_speed if final_risen else enemy.speed)*(1.15 if enemy.blood_boost>0 else 1.0)*1.25*dt)
             if distance<52+melee.reach or enemy.windup>0:
                 enemy.windup+=dt
                 if enemy.windup<=dt:
@@ -958,7 +979,7 @@ func _enemy_step(dt:float) -> void:
                     enemy.strikes+=1
                     _fx(maxi(0,life-1),Vector2(enemy.x+enemy.attack_dir*melee.reach*0.50,FLOOR-enemy.y-40),110+melee.reach,0.22,"visitor",int(enemy.attack_dir))
                     audio.sfx(_weapon_sound())
-                    if absf(enemy.x-boss.x)<52+melee.reach+20 and (boss.x-enemy.x)*enemy.attack_dir>-16 and absf(enemy.y-boss.y)<melee.height:
+                    if Geometry.overlaps(_enemy_attack_rect(melee,enemy.attack_dir),_boss_hurtbox()):
                         _hurt_boss(enemy.damage*(0.85 if enemy.combo_index>0 else 1.0)*(1.25 if enemy.blood_boost>0 else 1.0),false,melee)
                     enemy.windup=0.0
     if enemy.state=="contact":
@@ -966,8 +987,8 @@ func _enemy_step(dt:float) -> void:
         if enemy.t<=0:
             enemy.chain_left=maxi(0,int(enemy.chain_left)-1)
             enemy.combo_index=enemy.combo_index+1 if enemy.chain_left>0 else 0
-            enemy.state="backoff";enemy.t=Rules.RECOVERY[life]
-            enemy.decision=0.0 if enemy.chain_left>0 else 0.22
+            enemy.state="backoff";enemy.t=Rules.FINAL_PROFILE.phase_two_recovery if final_risen else Rules.RECOVERY[life]
+            enemy.decision=0.0 if enemy.chain_left>0 else 0.10 if life==8 else 0.22
             if enemy.chain_left<=0 and enemy.guard>0.25:
                 enemy.guard_t=0.28+float(life%3)*0.08
                 enemy.guard_facing=signf(boss.x-enemy.x)
@@ -1021,7 +1042,7 @@ func _enemy_dash(direction:float) -> void:
     enemy.state="dash"
     enemy.dash_dir=direction if direction!=0 else 1.0
     enemy.t=Rules.MOBILITY[life].duration
-    enemy.mobility_cd=Rules.MOBILITY[life].cooldown
+    enemy.mobility_cd=Rules.MOBILITY[life].cooldown*(0.80 if life==8 and int(enemy.get("final_phase",1))==2 else 1.0)
     enemy.dashes+=1
     enemy.windup=0.0
     if life in [3,5,8] and enemy.y<=0:enemy.vy=Rules.MOBILITY[life].hop;enemy.y=1.0
@@ -1039,7 +1060,6 @@ func _weapon_sound() -> String:
 
 func _hurt_boss(damage:float,low:bool,weapon:Dictionary={}) -> void:
     if boss.invuln>0 or boss.transition>0:return
-    if low and boss.y>34:return
     var guarded:bool=boss.guarding and not low
     if guarded and boss.guard_age<=0.12 and not boss.guard_perfect_used:
         boss.guard_perfect_used=true
@@ -1104,11 +1124,13 @@ func _projectile(pos:Vector2,velocity:Vector2,radius:float,low:bool,damage:float
     sprite.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
     sprite.z_index=10
     add_child(sprite)
-    var kind="royal" if friendly else "visitor"
-    var row=1 if friendly else maxi(0,style-1)
+    var kind="king_blade_v12" if friendly else "visitor"
+    var row=3 if friendly else maxi(0,style-1)
     sprite.texture=Actor.effect_texture(row,0,kind)
     var size=90.0 if friendly else maxf(58,radius*4)
-    if sprite.texture:sprite.scale=Vector2(size/sprite.texture.get_width(),size/sprite.texture.get_height())
+    if sprite.texture:
+        # A single falling blade keeps its tall silhouette and matches its own collider.
+        sprite.scale=Vector2.ONE*(size/sprite.texture.get_height()) if friendly else Vector2(size/sprite.texture.get_width(),size/sprite.texture.get_height())
     projectiles.append({"p":pos,"v":velocity,"r":radius,"low":low,"damage":damage,"friendly":friendly,
         "sprite":sprite,"kind":kind,"row":row,"ttl":float(extra.get("ttl",2.8)),
         "gravity":float(extra.get("gravity",0)),"return_at":float(extra.get("return_at",0)),
@@ -1128,13 +1150,14 @@ func _projectile_step(dt:float) -> void:
         p.sprite.position=Vector2(p.p.x,FLOOR-p.p.y)
         p.sprite.texture=Actor.effect_texture(p.row,int(elapsed*15)%6,p.kind)
         p.sprite.flip_h=p.v.x<0 if not p.friendly else false
-        if p.friendly:p.sprite.rotation=Vector2(p.v.x,-p.v.y).angle()+PI
+        # The Crownfall atlas draws a physical blade pointing down.
+        if p.friendly:p.sprite.rotation=Vector2(p.v.x,-p.v.y).angle()-PI*0.5
         var dead:bool=p.ttl<=0 or p.p.x<-100 or p.p.x>1060 or p.p.y < -100
         if not dead:
             if p.friendly:
-                if absf(p.p.x-enemy.x)<p.r+12 and absf(p.p.y-(enemy.y+26))<p.r+24:
+                if Geometry.circle_overlaps(Vector2(p.p.x,FLOOR-p.p.y),p.r,_enemy_hurtbox()):
                     _hit_enemy(p.damage,"throw");dead=true
-            elif absf(p.p.x-boss.x)<p.r+18 and (boss.y<35 if p.low else absf(p.p.y-(boss.y+42))<p.r+22):
+            elif Geometry.circle_overlaps(Vector2(p.p.x,FLOOR-p.p.y),p.r,_boss_hurtbox()):
                 _hurt_boss(p.damage,p.low);dead=true
         if dead:
             p.sprite.queue_free()
@@ -1145,10 +1168,13 @@ func _tutorial_complete() -> bool:
 
 func _animate() -> void:
     var motion="idle"
-    var frame=int(boss.idle_clock*(8 if phase==2 else 5))%(12 if phase==2 else 6)
+    var frame=int(boss.idle_clock*(8 if phase==2 else 5))%Actor.frame_count("ascended" if phase==2 else "king","idle")
     king.position=Vector2(roundf(boss.x),roundf(FLOOR-boss.y))
     if mode in ["arrival","fight"]:
-        if boss.dash>0:motion="dash";frame=mini(11 if phase==2 else 5,int((1-boss.dash/0.18)*(12 if phase==2 else 6)))
+        if boss.dash>0:
+            motion="dash"
+            var dash_count:int=Actor.frame_count("ascended" if phase==2 else "king","dash")
+            frame=mini(dash_count-1,int((1-boss.dash/0.18)*dash_count))
         elif phase==1 and not boss.grounded:motion="jump";frame=clampi(int((560.0-boss.vy)/1120.0*6),0,5)
         elif phase==2 and (absf(boss.vy)>20 or boss.y>60):motion="glide";frame=int(boss.idle_clock*14)%12
         elif absf(boss.vx)>20:motion="run";frame=Actor.gait_frame("king",boss.stride)
@@ -1158,18 +1184,28 @@ func _animate() -> void:
         if not move.is_empty():
             motion="throw" if move.get("counter",false) else "combo_"+str(move.combo) if move.id=="cleave" else move.id
             var duration:float=move.spec[move.stage]
-            if move.stage=="tell":
+            if phase==2:
+                # The floating body performs a different twelve-pose action, including its own windup.
+                motion="sovereign_"+("combo_"+str(move.combo) if move.id=="cleave" else move.id)
+                frame=mini(4,int(move.t/maxf(0.01,duration)*5)) if move.stage=="tell" else mini(7,5+int(move.t/maxf(0.01,duration)*3)) if move.stage=="active" else mini(11,8+int(move.t/maxf(0.01,duration)*4))
+            elif move.stage=="tell":
                 motion="prepare_throw" if move.get("counter",false) else "prepare_"+("cleave_"+str(move.combo) if move.id=="cleave" else move.id)
                 frame=mini(5,int(move.t/maxf(0.01,duration)*6))
             elif move.stage=="active":
-                frame=mini(7,5+int(move.t/maxf(0.01,duration)*3)) if phase==1 and move.id in ["cleave","throw"] else mini(4,2+int(move.t/maxf(0.01,duration)*3))
+                frame=mini(7,5+int(move.t/maxf(0.01,duration)*3))
             else:
-                frame=mini(11,8+int(move.t/maxf(0.01,duration)*4)) if phase==1 and move.id in ["cleave","throw"] else 4 if move.t<duration*0.65 else 5
+                frame=mini(11,8+int(move.t/maxf(0.01,duration)*4))
         if boss.land>0 and move.is_empty():motion="land";frame=clampi(int((1-boss.land/0.18)*3),0,2)
-        if boss.guard_broken>0:motion="hurt";frame=clampi(int((1-boss.guard_broken/1.1)*6),0,5)
-        if boss.transition>0:motion="transform";frame=mini(5,int((1-boss.transition/1.8)*6))
+        if boss.guard_broken>0:
+            motion="hurt"
+            var hurt_count:int=Actor.frame_count("ascended" if phase==2 else "king","hurt")
+            frame=clampi(int((1-boss.guard_broken/1.1)*hurt_count),0,hurt_count-1)
+        if boss.transition>0:
+            motion="transform"
+            var transform_count:int=Actor.frame_count("king","transform")
+            frame=mini(transform_count-1,int((1-boss.transition/1.8)*transform_count))
     king.who="ascended" if phase==2 or boss.transition<0.9 and boss.transition>0 else "king"
-    king.pose(motion,frame,boss.facing,143)
+    king.pose(motion,frame,boss.facing,Actor.body_height(king.who))
     king.modulate=Color("#ffb9a5") if boss.flash>0 else Color.WHITE
     # Impact leans recover immediately; locomotion never leaves an accumulated rotation.
     king.rotation=-boss.facing*0.05 if boss.flash>0 else 0.0
@@ -1208,8 +1244,8 @@ func _animate() -> void:
     visitor_shadow.visible=mode in ["fight","arrival"]
     ward.visible=boss.guarding and mode=="fight"
     ward.texture=Actor.guard_texture("king",int(elapsed*10)%6,phase)
-    ward.position=Vector2(roundf(boss.x),roundf(FLOOR-boss.y-76))
-    ward.scale=Vector2.ONE
+    ward.position=_boss_hurtbox().get_center().round()
+    ward.scale=Vector2.ONE*(1.70 if phase==2 else 1.45)
     ward.modulate=Color("#ff9f89") if boss.guard_exhausted else Color("#ffe6a3") if phase==1 else Color("#abebff")
     enemy_ward.visible=enemy.guard_t>0 and enemy.guard>0.05
     enemy_ward.texture=Actor.guard_texture(Rules.LIVES[life],int(elapsed*10)%6,1)
@@ -1230,13 +1266,13 @@ func _hud() -> void:
         "hint":"Jump · Dash · Block a hit" if life==0 and not _tutorial_complete() else ""})
 
 func _royal_fx(id:String,pos:Vector2,stance:int) -> Sprite2D:
-    var row=0 if id=="cleave" else 1 if id=="throw" else 2 if id=="reap" else 4
-    var effect=_fx(row,pos,240 if id!="reap" else 190,0.36 if id!="reap" else 0.46,"royal" if row<4 else "nova",boss.facing)
-    if stance==2:
-        effect.modulate=Color("#88dfff") if id!="nova" else Color("#c89dff")
-        effect.scale*=1.22
-        if id=="reap":effect.rotation=PI*0.5
-    return effect
+    var combo:int=int(move.get("combo",0))
+    var row:int=combo if id=="cleave" else 3 if id=="throw" else 4 if id=="reap" else 5
+    var kind:String="king_air_v12" if stance==2 else "king_base_v12"
+    var width:float=330.0 if stance==2 else 260.0
+    if id=="reap":width=240.0
+    elif id=="nova":width=360.0
+    return _fx(row,pos,width,0.46 if id in ["reap","nova"] else 0.36,kind,boss.facing)
 
 func _fx(row:int,pos:Vector2,width:float=160,duration:float=0.32,kind:String="royal",direction:int=1) -> Sprite2D:
     var sprite=Sprite2D.new()
@@ -1363,8 +1399,8 @@ func _finish(kind:String) -> void:
     if token!=epoch:return
     if kind=="victory":
         stage="last-strike"
-        king.pose("cleave",4,-1,143)
-        _fx(0,Vector2(630,FLOOR-55),245,0.45,"royal",-1)
+        king.pose("sovereign_combo_2" if phase==2 else "combo_2",6,-1,Actor.body_height(king.who))
+        _fx(2,Vector2(630,FLOOR-55),310,0.45,"king_air_v12" if phase==2 else "king_base_v12",-1)
         audio.sfx("sword")
         _blood(visitor.position+Vector2(0,-50))
         visitor.pose("hurt",5,1,100)
@@ -1379,8 +1415,8 @@ func _finish(kind:String) -> void:
     else:
         if phase==2:
             stage="crown-shattered"
-            for n in range(5,-1,-1):
-                king.pose("transform",n,-1,143)
+            for n in range(Actor.frame_count("king","transform")-1,-1,-1):
+                king.pose("transform",n,-1,172)
                 await _pause(0.10)
                 if token!=epoch:return
             king.who="king"
@@ -1392,16 +1428,16 @@ func _finish(kind:String) -> void:
         if token!=epoch:return
         king.visible=false;visitor.visible=false
         finisher.visible=true
-        finisher.position=Vector2(710,FLOOR)
-        finisher.offset=Vector2(0,-112)
+        finisher.position=Vector2(752,FLOOR)
+        finisher.offset=Actor.finisher_floor_offset()
         finisher.scale=Vector2.ONE
         for n in range(6):
             finisher.texture=Actor.finisher_texture(n)
             stage="held-heart" if n>=3 else "grip" if n<2 else "pierce"
             if n==2:
                 audio.sfx("stab")
-                _blood(Vector2(750,FLOOR-83))
-            if n>=3:_blood(Vector2(752,FLOOR-81))
+                _blood(_finisher_heart_position())
+            if n>=3:_blood(_finisher_heart_position())
             await _pause(0.24)
             if token!=epoch:return
         stage="held-heart"
@@ -1421,17 +1457,17 @@ func _finish(kind:String) -> void:
         audio.set_tension(1.0)
         for n in range(6,10):
             finisher.texture=Actor.finisher_texture(n)
-            _blood(Vector2(752,FLOOR-82))
-            _fx(4,Vector2(752,FLOOR-80),120+(n-6)*45,0.65,"nova")
+            _blood(_finisher_heart_position())
+            _fx(4,_finisher_heart_position(),120+(n-6)*45,0.65,"nova")
             await _pause(0.27)
             if token!=epoch:return
         stage="explosion"
         finisher.texture=Actor.finisher_texture(10)
         audio.pulse("climax")
         audio.sfx("nova")
-        _fx(4,Vector2(752,FLOOR-83),850,1.2,"nova")
+        _fx(4,_finisher_heart_position(),850,1.2,"nova")
         for n in range(18):
-            var debris=_fx(4,Vector2(752,FLOOR-83),18+(n%4)*10,0.65+(n%3)*0.2,"visitor",1)
+            var debris=_fx(4,_finisher_heart_position(),18+(n%4)*10,0.65+(n%3)*0.2,"visitor",1)
             effects[-1].velocity=Vector2.from_angle(float(n)*TAU/18)*float(180+n*16)
             debris.modulate=Color("#bdc5c2")
         await _pause(0.22)
@@ -1460,7 +1496,7 @@ func _publish_state() -> void:
         "year":Rules.YEARS[fight_index],"completed":completed,"waiting_bored":mode=="waiting",
         "dialogue":ui.get("reading"),"choices":ui.get("choosing"),"muted":audio.get("muted"),
         "choice_options":ui.get("choice_options"),"selected_choice":ui.get("selected_choice"),
-        "planner_trace":current_plan,"history_size":history.size(),
+        "planner_trace":current_plan,"history_size":history.size(),"combat_clock":combat_clock,
         "bindings":ui.get_bindings(),"settings":ui.get("_menu_page"),"menu_page":ui.get("_menu_page"),
         "hud_visible":ui.get("_hud").visible,"move_labels":labels,
         "combo":boss.get("combo",0),"combo_history":boss.get("combo_history",[]),"active_move":move.get("id",""),"move_stage":move.get("stage",""),"player_move_stage":move.get("stage",""),
@@ -1472,6 +1508,7 @@ func _publish_state() -> void:
         "vx":boss.get("vx",0),"vy":boss.get("vy",0),"grounded":boss.get("grounded",true),"king_sprite_path":king.sprite.texture.atlas.resource_path if king.sprite.texture is AtlasTexture else "",
         "player_steps":boss.get("steps",0),"enemy_steps":enemy.get("steps",0),"king_actor":king.who,
         "enemy_render_x":visitor.position.x,"enemy_render_y":visitor.position.y,"actor_render_y":king.position.y,
+        "seated_hip":{"x":king.position.x+Actor.seated_hip_offset().x*king.scale.x,"y":king.position.y+Actor.seated_hip_offset().y*king.scale.y},
         "actor_motion":king.current_motion,"actor_frame":king.current_frame,"enemy_motion":visitor.current_motion,"enemy_frame":visitor.current_frame,
         "actor_region":str(king.sprite.texture.region) if king.sprite.texture is AtlasTexture else "",
         "enemy_region":str(visitor.sprite.texture.region) if visitor.sprite.texture is AtlasTexture else "",
@@ -1482,6 +1519,8 @@ func _publish_state() -> void:
         "guard_broken":boss.get("guard_broken",0),"guard_breaks":boss.get("guard_breaks",0),"regen_delay":boss.get("regen_delay",0),
         "action_locked":boss.get("guard_broken",0)>0.45 or boss.get("land",0)>0.065,
         "hovering":phase==2 and mode=="fight","hover_height":56 if phase==2 else 0,"shadow_visible":king_shadow.visible,
+        "actor_body_height":king.visible_body_height,"boss_hurtbox":{"x":_boss_hurtbox().position.x,"y":_boss_hurtbox().position.y,"width":_boss_hurtbox().size.x,"height":_boss_hurtbox().size.y},"enemy_hurtbox":{"x":_enemy_hurtbox().position.x,"y":_enemy_hurtbox().position.y,"width":_enemy_hurtbox().size.x,"height":_enemy_hurtbox().size.y},"final_phase":enemy.get("final_phase",1),"final_bursts":powers.debug_state().get("final_bursts",0),
+        "body_rect":{"x":_boss_hurtbox().position.x,"y":_boss_hurtbox().position.y,"w":_boss_hurtbox().size.x,"h":_boss_hurtbox().size.y},"enemy_body_rect":{"x":_enemy_hurtbox().position.x,"y":_enemy_hurtbox().position.y,"w":_enemy_hurtbox().size.x,"h":_enemy_hurtbox().size.y},
         "land_timer":boss.get("land",0),"power":powers.debug_state(),"entrance":entrances.debug_state(),
         "power_count":enemy.get("power_count",0),"ultimate_count":enemy.get("ultimate_count",0),"cost_paid":enemy.get("cost_paid",0)}
     JavaScriptBridge.eval("window.ninthState="+JSON.stringify(state)+";",true)
@@ -1505,6 +1544,9 @@ func _save_run() -> void:
             "completed":completed,"summaries":history,"last_plan":current_plan,"bond":bond}, "  "))
         file.close()
         if OS.has_feature("web"):JavaScriptBridge.force_fs_sync()
+func _finisher_heart_position() -> Vector2:
+    return finisher.position+Actor.finisher_heart_offset()*finisher.scale
+
 func _release_memories() -> void:
     # Recognizable coats and accessories leave the king, rather than unrelated particles.
     for index in range(9):
@@ -1512,7 +1554,7 @@ func _release_memories() -> void:
         var texture:AtlasTexture=Actor.texture_for(Rules.LIVES[index],"idle",0)
         spirit.texture=texture
         spirit.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
-        spirit.position=Vector2(752,FLOOR-76)
+        spirit.position=_finisher_heart_position()
         spirit.modulate=Color(0.60,0.94,1.0,0.70)
         spirit.z_index=18
         add_child(spirit)

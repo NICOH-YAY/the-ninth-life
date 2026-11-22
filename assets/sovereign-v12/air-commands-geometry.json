@@ -1,0 +1,764 @@
+{
+  "input": "assets/sovereign-v12/air-commands-original.png",
+  "output": "godot/art/air-commands-v12.png",
+  "source": [
+    2048,
+    2048
+  ],
+  "grid": [
+    6,
+    6
+  ],
+  "cell": [
+    320,
+    320
+  ],
+  "foot": [
+    160,
+    280
+  ],
+  "bodyHeight": 172,
+  "registration": {
+    "paleSourceHead": [
+      169.21926910299004,
+      119
+    ],
+    "paleSourceFoot": 323,
+    "sourceBodyHeight": 205,
+    "uniformScale": 0.844574780058651,
+    "logicalWidth": 144,
+    "method": "Largest connected low-saturation WHITE FACE component measures ear/fur top (disconnected champagne crown highlights excluded); ALL connected boot alpha, including dark toes/shadows, in fixed torso corridor sets soles; low-left sword and outer-right tail excluded. One neutral reference scale per sheet; no per-pose fitting."
+  },
+  "rowBounds": [
+    0,
+    341,
+    683,
+    1024,
+    1365,
+    1707,
+    2048
+  ],
+  "sha256": "5ce4f5130aedfecafc30bc2c68323b8cf88e572d3124c1a2b59b6415388772ba",
+  "frames": [
+    {
+      "row": 0,
+      "col": 0,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        136
+      ],
+      "fullArtBounds": [
+        -122,
+        -206,
+        238,
+        208
+      ],
+      "opaque": 22552,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        136
+      ],
+      "fullArtBounds": [
+        -114,
+        -208,
+        236,
+        210
+      ],
+      "opaque": 24616,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        135
+      ],
+      "fullArtBounds": [
+        -118,
+        -246,
+        244,
+        248
+      ],
+      "opaque": 25836,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        135
+      ],
+      "fullArtBounds": [
+        -120,
+        -258,
+        248,
+        260
+      ],
+      "opaque": 27228,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        135
+      ],
+      "fullArtBounds": [
+        -118,
+        -258,
+        244,
+        260
+      ],
+      "opaque": 26900,
+      "clipped": 0
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        135
+      ],
+      "fullArtBounds": [
+        -108,
+        -228,
+        230,
+        230
+      ],
+      "opaque": 24224,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        133
+      ],
+      "fullArtBounds": [
+        -120,
+        -198,
+        238,
+        200
+      ],
+      "opaque": 23524,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        133
+      ],
+      "fullArtBounds": [
+        -132,
+        -202,
+        246,
+        204
+      ],
+      "opaque": 22556,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        133
+      ],
+      "fullArtBounds": [
+        -130,
+        -208,
+        246,
+        210
+      ],
+      "opaque": 22380,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        134
+      ],
+      "fullArtBounds": [
+        -126,
+        -210,
+        242,
+        212
+      ],
+      "opaque": 22188,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        133
+      ],
+      "fullArtBounds": [
+        -120,
+        -200,
+        228,
+        202
+      ],
+      "opaque": 21204,
+      "clipped": 0
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        134
+      ],
+      "fullArtBounds": [
+        -124,
+        -202,
+        240,
+        204
+      ],
+      "opaque": 23416,
+      "clipped": 0
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        129
+      ],
+      "fullArtBounds": [
+        -130,
+        -216,
+        266,
+        218
+      ],
+      "opaque": 25236,
+      "clipped": 0
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        129
+      ],
+      "fullArtBounds": [
+        -128,
+        -216,
+        264,
+        218
+      ],
+      "opaque": 27336,
+      "clipped": 0
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        129
+      ],
+      "fullArtBounds": [
+        -134,
+        -216,
+        272,
+        218
+      ],
+      "opaque": 26968,
+      "clipped": 0
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        129
+      ],
+      "fullArtBounds": [
+        -132,
+        -216,
+        264,
+        218
+      ],
+      "opaque": 25116,
+      "clipped": 0
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        129
+      ],
+      "fullArtBounds": [
+        -132,
+        -206,
+        240,
+        208
+      ],
+      "opaque": 21976,
+      "clipped": 0
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        129
+      ],
+      "fullArtBounds": [
+        -132,
+        -202,
+        238,
+        204
+      ],
+      "opaque": 21064,
+      "clipped": 0
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -128,
+        -202,
+        230,
+        204
+      ],
+      "opaque": 20236,
+      "clipped": 0
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -120,
+        -202,
+        224,
+        204
+      ],
+      "opaque": 21488,
+      "clipped": 0
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -116,
+        -206,
+        240,
+        208
+      ],
+      "opaque": 24604,
+      "clipped": 0
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -118,
+        -208,
+        246,
+        210
+      ],
+      "opaque": 25512,
+      "clipped": 0
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -116,
+        -210,
+        242,
+        212
+      ],
+      "opaque": 25608,
+      "clipped": 0
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -120,
+        -212,
+        248,
+        214
+      ],
+      "opaque": 26040,
+      "clipped": 0
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -120,
+        -212,
+        230,
+        214
+      ],
+      "opaque": 23004,
+      "clipped": 0
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -132,
+        -218,
+        268,
+        220
+      ],
+      "opaque": 27984,
+      "clipped": 0
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -132,
+        -230,
+        272,
+        232
+      ],
+      "opaque": 32672,
+      "clipped": 0
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -132,
+        -240,
+        272,
+        242
+      ],
+      "opaque": 35776,
+      "clipped": 0
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -134,
+        -250,
+        272,
+        252
+      ],
+      "opaque": 38056,
+      "clipped": 0
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        128
+      ],
+      "fullArtBounds": [
+        -132,
+        -252,
+        270,
+        254
+      ],
+      "opaque": 38980,
+      "clipped": 0
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        130
+      ],
+      "fullArtBounds": [
+        -130,
+        -256,
+        266,
+        258
+      ],
+      "opaque": 37616,
+      "clipped": 0
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        130
+      ],
+      "fullArtBounds": [
+        -124,
+        -226,
+        252,
+        228
+      ],
+      "opaque": 29776,
+      "clipped": 0
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        130
+      ],
+      "fullArtBounds": [
+        -120,
+        -212,
+        242,
+        214
+      ],
+      "opaque": 25308,
+      "clipped": 0
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        130
+      ],
+      "fullArtBounds": [
+        -122,
+        -206,
+        242,
+        208
+      ],
+      "opaque": 24136,
+      "clipped": 0
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        130
+      ],
+      "fullArtBounds": [
+        -120,
+        -206,
+        234,
+        208
+      ],
+      "opaque": 23612,
+      "clipped": 0
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "foot": [
+        160,
+        280
+      ],
+      "palePawSource": [
+        71.45916349217175,
+        131
+      ],
+      "fullArtBounds": [
+        -120,
+        -208,
+        234,
+        210
+      ],
+      "opaque": 22904,
+      "clipped": 0
+    }
+  ]
+}

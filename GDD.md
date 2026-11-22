@@ -1,5 +1,7 @@
 > AI-use disclosure: Drafted with Claude (Anthropic) from Nicoh's concept and decisions in a planning conversation. Nicoh reviews, edits, and owns every item marked [Decided].
 
+Current November22 presentation/contact/final-encounter contract: [docs/sovereign-v12.md](docs/sovereign-v12.md) and [docs/last-reckoning.md](docs/last-reckoning.md). The restored classic player kit remains; no Pressure reserve or oath bargain. These supersede conflicting older size, hitbox, animation and final-enemy values below.
+
 # The Ninth Life: Game Design Document
 
 **Version:** Initial (G1), November 15, 2026. Updated Nov 19 to match the newer design docs (rows marked [Proposed] below are for Nicoh to confirm).

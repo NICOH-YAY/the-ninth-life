@@ -19,7 +19,7 @@ This imports, checks and exports the native Godot project, then serves build/web
 
 ## Current game
 
-Current king kit: [restored sword and floating-area abilities](docs/king-kit-revert.md). Individual visitor gait and entrance fixes remain.
+Current revision: [winter tyrant sprite identity, shared hitboxes and distinct transformed animations](docs/sovereign-v12.md), with a [harder final reckoning](docs/last-reckoning.md). The [restored sword and floating-area abilities](docs/king-kit-revert.md) retain their controls, timings and damage. Individual visitor gait and entrance fixes remain.
 
 Historical mechanics: [body-bound sovereign magic and individual gaits](docs/sovereign-magic.md).
 
@@ -27,7 +27,7 @@ Historical encounter contract: [reign, sacrifice and exchange](docs/reign-and-ex
 
 Latest animation revision: [physical body preparation and walking](docs/body-animation.md).
 
-The sword-bearing king has buffered three-strike combos and transforms into the Hollow Sovereign, a broken-crowned figure with a torn indigo mantle and cyan chest fissure. Its separate moveset combines wide rakes, five falling blades, inward gravity and an expanding wave. Movement uses acceleration, braking, jump buffering and short jumps; visitors have their own rushes, vaults and attack chains. Visitors have different weapons and attacks but anonymous dialogue. Each meeting has two branching exchanges without exchange counters or instructional captions over the story. The durable tutorial requires a jump, dash and real block. Enemies resist interruption until their poise breaks; a precisely timed guard opens a physical stab counter. Between fights, years pass while the king sits slumped and weary; the hall ages.
+The sword-bearing king has buffered three-strike combos and transforms into the Hollow Sovereign, a larger pale-armored cat with a fractured crown, torn crimson mantle wings and a bright opened chest. Its separate moveset combines wide rakes, five falling blades, inward gravity and an expanding wave. Movement uses acceleration, braking, jump buffering and short jumps; visitors have their own rushes, vaults and attack chains. Visitors have different weapons and attacks but anonymous dialogue. Each meeting has two branching exchanges without exchange counters or instructional captions over the story. The durable tutorial requires a jump, dash and real block. Enemies resist interruption until their poise breaks; a precisely timed guard opens a physical stab counter. Between fights, years pass while the king sits slumped and weary; the hall ages.
 
 Normal and Do Nothing endings show the challenger gripping the king and physically piercing his torso before nine visible memories leave the body and the final nova erupts. The name Morrow is revealed; dawn returns to the same hall in ruins. Victory follows defeating all nine lives. No outcome is selected by the planner.
 
@@ -38,13 +38,14 @@ Controls can be rebound in the main menu and persist locally. Default movement i
 | Path | Purpose |
 |---|---|
 | godot/project.godot, main.tscn | Active native engine project and scene |
-| godot/game.gd, combat_rules.gd | Gameplay, encounters, cutscenes and combat profiles |
+| godot/game.gd, combat_rules.gd, combat_geometry.gd | Gameplay, encounters, cutscenes, combat profiles and shared contact geometry |
 | godot/actor_view.gd, art/ | Sprite animation and pixel environments |
 | godot/court_ui.gd, court_audio.gd | Native menus, controls, dialogue and mixed audio |
 | godot/run_planner.gd | Offline adaptive planner and optional HTTPS Worker |
 | godot/content/ | Dialogue, credits and native verification scripts |
 | assets/godot-v6/, assets/kinetic-v7/ | Earlier native-port and kinetic-art provenance |
-| assets/memory-v8/, assets/court-v8/ | Current menu, seating, guard and original/edited audio provenance |
+| assets/memory-v8/, assets/court-v8/ | Menu, guard and original/edited audio provenance |
+| assets/sovereign-v12/ | Current king concepts, full animation sources, pixel export and provenance |
 | src/, public/ | Preserved earlier TypeScript/Phaser implementation |
 | worker/, agents/ | Existing optional between-fight AI service |
 | docs/ | Design history, current contract, audit and handoffs |
@@ -62,6 +63,6 @@ npm run build
 npm run test:browser
 ~~~
 
-The build runs native Godot checks before exporting actual WASM/PCK files. The final native suite passed161 checks (84 court,49 game,28 planner). Browser QA covers native menus, rebinding, opening, two dialogue choices, combat, sad waiting, three endings and a separate adaptive nine-life run. Both final browser suites passed with zero game errors or warnings, including perfect-block counters, shield/poise retaliation, fixed AoE targets and nine released memories. Debug shortcuts require ?debug=1. Autoplay QA uses ordinary inputs with ?autoplay=1&speed=8&bot=victory (or normal/idle).
+The build verifies original-asset hashes and actual pixel properties, then runs native Godot checks before exporting real WASM/PCK files. Current evidence and its limits are in [sovereign-v12-qa.md](docs/sovereign-v12-qa.md). Browser QA covers menus, rebinding, opening, two dialogue choices, combat, grounded waiting, all three endings and an adaptive nine-life run. Focused input checks cover physical preparation, six independent floating attacks, perfect guards/counters, enemy retaliation, locked area targets and nine released memories. Debug shortcuts require ?debug=1. Autoplay QA uses ordinary inputs with ?autoplay=1&speed=8&bot=victory (or normal/idle).
 
 GitHub Pages publishes build/web from prototype/first-playable. Private context, source audio archives, build caches and local evidence stay ignored. The [full change audit](docs/agent-sessions/FULL-CHAT-CHANGE-AUDIT.md) records historical and current code changes line by line, with evidence boundaries. Asset rights and AI use are in [ATTRIBUTION.md](ATTRIBUTION.md).

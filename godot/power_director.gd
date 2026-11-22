@@ -19,6 +19,10 @@ var _target: Vector2
 var _auxiliary: Sprite2D
 var _boost_left: float = 0.0
 var _aura: Sprite2D
+var _final_phase: int = 1
+var _final_bursts: int = 0
+var _final_next_burst: float = 0.0
+const FINAL_THRESHOLDS = [0.75,0.45,0.20]
 const FLOOR: float = 464.0
 const POWERS = ["The Last Warmth","The Held Breath","The Heavy Dead","The Fall That Waited","The Shared Wound","The Unbent","The Unseen Hand","The Silenced","The Remaining"]
 const ULTIMATES = ["A Little Longer","Nothing Left to Breathe","All Who Were Carried","Let Me Catch Them","Give It To Me","This Gate Will Hold","Leave Me Out","Hear Them Once","Bring Them Home"]
@@ -27,6 +31,9 @@ func reset(index: int) -> void:
     dispel()
     _life = clampi(index, 0, 8)
     _used_ultimate = false
+    _final_phase = 1
+    _final_bursts = 0
+    _final_next_burst = 0.0
     _boost_left = 0.0
     _history.clear()
     if game and not game.enemy.is_empty():
@@ -34,24 +41,30 @@ func reset(index: int) -> void:
         game.enemy.power_count = 0
         game.enemy.ultimate_count = 0
         game.enemy.cost_paid = 0.0
+        game.enemy.final_phase = 1
+        game.enemy.final_phase_changes = 0
 
 func busy() -> bool:
     return _casting
 
 func can_ultimate() -> bool:
-    return game != null and not _casting and not _used_ultimate and not game.enemy.is_empty() and (float(game.enemy.hp) <= float(game.enemy.max) * 0.55 or float(game.combat_clock) >= 18.0)
+    if game != null and _life==8 and not _casting and not game.enemy.is_empty():
+        return float(game.enemy.hp)>0 and _final_bursts<3 and float(game.enemy.hp)/maxf(1,float(game.enemy.max))<=float(FINAL_THRESHOLDS[mini(_final_bursts,2)]) and float(game.combat_clock)>=_final_next_burst
+    return game != null and not _casting and not _used_ultimate and not game.enemy.is_empty() and float(game.enemy.hp)>0 and (float(game.enemy.hp) <= float(game.enemy.max) * 0.55 or float(game.combat_clock) >= 18.0)
 
 func cast(ultimate: bool = false) -> bool:
     if game == null or _casting or game.enemy.is_empty() or float(game.enemy.hp) <= 0.0:
         return false
     if ultimate and not can_ultimate():
         return false
+    _update_final_phase()
     _casting = true
     _ultimate = ultimate
     _used_ultimate = _used_ultimate or ultimate
     _elapsed = 0.0
     _last_contact = 0.0
     _recovery = [1.2,1.1,1.3,1.2,1.4,1.3,1.1,1.4,1.5][_life]
+    if _life==8: _recovery=1.25 if ultimate else 1.10 if _final_phase==2 else 1.30
     _paid = false
     _origin = Vector2(float(game.enemy.x),float(game.enemy.y))
     _target = Vector2(float(game.boss.x),float(game.boss.y))
@@ -59,9 +72,15 @@ func cast(ultimate: bool = false) -> bool:
     game.enemy.windup = 0.0
     game.enemy.ability_t = 0.0
     game.enemy.power_count = int(game.enemy.get("power_count",0)) + 1
+    if ultimate and _life==8:
+        _final_bursts+=1
+        _final_next_burst=float(game.combat_clock)+8.0
     if ultimate:
         game.enemy.ultimate_count = int(game.enemy.get("ultimate_count",0)) + 1
     game.audio.sfx("cloth" if _life in [0,1,6,7] else "magic")
+    if _life==8 and ultimate:
+        game.enemy.guard_t=maxf(float(game.enemy.guard_t),1.35)
+        game.enemy.guard_facing=1.0 if _target.x>=_origin.x else -1.0
     _build_power()
     return true
 
@@ -138,19 +157,68 @@ func _build_power() -> void:
         7:
             for i in range(4 if _ultimate else 2):
                 var low: bool = i%2 == 0
-                _hazard("silent-low" if low else "silent-high",_target.x,0 if low else 120,240,38,i*0.62,tell,0.10,damage,low)
+                _hazard("silent-low" if low else "silent-high",_target.x,0 if low else 180,240,38,i*0.62,tell,0.10,damage,low)
         8:
-            var count: int = 3 if _ultimate else 2
-            for i in range(count):
-                var kind: String = ["memory-hold","memory-sweep","memory-heart"][i]
-                var lane: float = clampf(_target.x+(i-1)*120.0,65,895)
-                var opts: Dictionary = {"vx":direction*210.0,"travel":0.45} if i==1 else {}
-                opts["memory_actor"] = ["knight","sailor","alley"][i]
-                _hazard(kind,lane,0 if i<2 else 48,130 if i<2 else 80,45 if i<2 else 100,i*0.83,tell,0.10,damage*(1.15 if i==2 else 0.75),i<2,opts)
+            _build_final_power(direction)
+
+func _update_final_phase() -> void:
+    if _life!=8 or game==null or game.enemy.is_empty(): return
+    if _final_phase==1 and float(game.enemy.hp)<=float(game.enemy.max)*0.55:
+        _final_phase=2
+        game.enemy.final_phase=2
+        game.enemy.final_phase_changes=int(game.enemy.get("final_phase_changes",0))+1
+        game.audio.pulse("phase-change")
+        game.trauma=maxf(float(game.trauma),5.0)
+
+func _build_final_power(direction: float) -> void:
+    var damage: float=float(game.enemy.damage)
+    var target: float=clampf(_target.x,90,870)
+    if _ultimate:
+        # Nine remembered bodies, each one a different past-life duty. Locked marks
+        # and separated contacts leave safe lanes; the sequence never tracks input.
+        var lanes: Array[float]=[
+            target,clampf(target+direction*135,70,890),clampf(target-direction*140,70,890),
+            target,clampf(target+direction*145,85,875),clampf(target-direction*145,70,890),
+            target,clampf(target+direction*90,80,880),target]
+        var actors: Array[String]=["kitten","alley","sailor","acrobat","witch","knight","thief","quiet","patchwork"]
+        var kinds: Array[String]=["memory-warmth","memory-breath","memory-burden","memory-fall","memory-grave","memory-hold","memory-crossing","memory-silence","memory-heart"]
+        var delays: Array[float]=[0.0,0.42,0.84,1.26,1.90,2.42,2.90,3.35,3.90]
+        for i in range(9):
+            var low: bool=i in [0,2,5]
+            var high: bool=i==7
+            var options: Dictionary={"memory_actor":actors[i],"art_life":i,"memory_motion":"guard" if i==5 else "hurt" if i in [2,3] else "cleave" if i in [0,6] else "throw"}
+            if i in [0,6]:
+                options.vx=direction*(185.0 if i==0 else 280.0)
+                options.travel=0.30
+            if i in [2,3]:
+                options.drowned=true
+            if i==8:
+                var travel: float=0.24
+                var destination: float=clampf(target+direction*25,40,920)
+                lanes[i]=float(game.enemy.x)
+                options.vx=(destination-lanes[i])/travel
+                options.travel=travel
+                options.lunge=true
+            _hazard(kinds[i],lanes[i],180 if high else 0,175 if high else 100 if i<8 else 82,42 if low else 45 if high else 150,delays[i],0.95 if i!=8 else 1.05,0.10,damage*(1.05 if i==8 else 0.72),low,options)
+        return
+    if _final_phase==1:
+        _hazard("memory-hold",target,0,110,42,0.0,0.90,0.10,damage*0.65,true,{"memory_actor":"knight","memory_motion":"guard","art_life":5})
+        _hazard("memory-sweep",clampf(target-direction*130,65,895),0,100,45,0.65,0.85,0.10,damage*0.85,true,{"memory_actor":"sailor","art_life":2,"vx":direction*240.0,"travel":0.35})
+        _final_heart(target,direction,1.25,0.95,damage*1.05)
+    else:
+        _hazard("memory-warmth",clampf(target-direction*100,65,895),0,100,43,0.0,0.80,0.10,damage*0.78,true,{"memory_actor":"kitten","art_life":0,"vx":direction*240.0,"travel":0.30})
+        _hazard("memory-silence",clampf(target+direction*75,90,870),180,180,42,0.55,0.85,0.10,damage*0.85,false,{"memory_actor":"quiet","art_life":7})
+        _hazard("memory-burden",clampf(target-direction*120,70,890),0,110,150,1.10,0.85,0.10,damage*0.90,false,{"memory_actor":"acrobat","art_life":3,"drowned":true})
+        _final_heart(target,direction,1.70,0.85,damage*1.12)
+
+func _final_heart(target: float, direction: float, delay: float, tell: float, damage: float) -> void:
+    var start: float=game.enemy.x
+    var destination: float=clampf(target+direction*25,40,920)
+    _hazard("memory-heart",start,0,82,155,delay,tell,0.10,damage,false,{"memory_actor":"alley","art_life":8,"vx":(destination-start)/0.24,"travel":0.24,"lunge":true})
 
 func _hazard(kind: String, x: float, y: float, width: float, height: float, delay: float, tell: float, active: float, damage: float, low: bool, options: Dictionary = {}) -> void:
     var sprite := Sprite2D.new()
-    sprite.texture = game.Actor.innate_texture(_life,0)
+    sprite.texture = game.Actor.innate_texture(int(options.get("art_life",_life)),0)
     sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     sprite.position = Vector2(x,FLOOR-y)
     sprite.offset = Vector2(0,-58)
@@ -175,6 +243,7 @@ func _hazard(kind: String, x: float, y: float, width: float, height: float, dela
 
 func tick(dt: float) -> void:
     if game == null or game.enemy.is_empty(): return
+    _update_final_phase()
     _history_time += dt
     if _history_time >= 0.12:
         _history_time = 0.0
@@ -209,7 +278,7 @@ func tick(dt: float) -> void:
             item.x=clampf(float(item.origin_x)+float(item.vx)*minf(contact,float(item.travel)),20,940)
         sprite.position=Vector2(float(item.x),FLOOR-float(item.y))
         var frame: int = clampi(int(t/maxf(0.1,float(item.tell))*3.0),0,2) if contact<0 else clampi(3+int(contact*16),3,5)
-        sprite.texture=game.Actor.innate_texture(_life,frame)
+        sprite.texture=game.Actor.innate_texture(int(item.get("art_life",_life)),frame)
         sprite.modulate.a=0.45 if contact<0 else (1.0 if bool(item.real) else 0.28)
         if item.has("body"):
             var memory: Sprite2D = item.body
@@ -219,14 +288,13 @@ func tick(dt: float) -> void:
             var elevation: float = 170.0*(1.0-fall_progress*fall_progress) if drowned else 0.0
             memory.position = Vector2(float(item.x),FLOOR-elevation)
             memory.modulate.a = (0.32 if contact<0 else 0.55) if drowned else (0.40 if contact<0 else 0.90)
-            var motion: String = "hurt" if drowned else "guard" if item.kind=="memory-hold" else "cleave" if item.kind=="memory-sweep" else "throw"
+            var motion: String = str(item.get("memory_motion","hurt" if drowned else "guard" if item.kind=="memory-hold" else "cleave" if item.kind=="memory-sweep" else "throw"))
             memory.texture = game.Actor.texture_for(str(item.memory_actor),"idle" if contact<0 else motion,frame)
         if live and (bool(item.get("advance",false)) or bool(item.get("lunge",false))):
             game.enemy.x=float(item.x)
         if live and bool(item.real) and not bool(item.hit) and not bool(item.get("disarmed",false)):
-            var boss_foot: float = game.boss.y
-            var overlaps_body: bool = boss_foot <= float(item.y)+float(item.height) and boss_foot+85.0 >= float(item.y)
-            if absf(float(game.boss.x)-float(item.x))<=float(item.width)*0.5+12 and overlaps_body:
+            var overlaps_body: bool = game._boss_overlaps_hazard(item)
+            if overlaps_body:
                 item.hit=true
                 game._hurt_boss(float(item.damage),bool(item.low),{"impulse":340.0 if _ultimate else 210.0,"lift":0.0})
                 if not _casting: return
@@ -279,6 +347,7 @@ func _pay_cost() -> void:
     _paid=true
     var before: float=game.enemy.hp
     var fraction: float=0.045 if _ultimate else 0.018
+    if _life==8: fraction=0.025 if _ultimate else 0.012
     game.enemy.hp=maxf(1.0,before-float(game.enemy.max)*fraction)
     game.enemy.cost_paid=float(game.enemy.get("cost_paid",0.0))+before-float(game.enemy.hp)
     game.enemy.flash=0.18
@@ -328,7 +397,7 @@ func debug_state() -> Dictionary:
     var states: Array[Dictionary]=[]
     for item in _hazards:
         states.append({"kind":item.kind,"x":item.x,"y":item.y,"width":item.width,"height":item.height,"tell":maxf(0,float(item.tell)-float(item.time)),"active":float(item.time)>=float(item.tell) and float(item.time)<=float(item.tell)+float(item.active)+float(item.travel),"low":item.low,"real":item.real,"memory_actor":item.get("memory_actor",""),"body_visible":item.has("body") and is_instance_valid(item.body) and item.body.visible,"lunge":item.get("lunge",false),"drowned":item.get("drowned",false)})
-    return {"power":POWERS[_life],"ultimate":ULTIMATES[_life],"busy":_casting,"casting_ultimate":_ultimate and _casting,"ultimate_used":_used_ultimate,"elapsed":_elapsed,"recovery":_recovery,"recovering":_casting and _elapsed>=_last_contact,"blood_boost":_boost_left,"blood_aura":is_instance_valid(_aura),"auxiliary":is_instance_valid(_auxiliary),"hazards":states}
+    return {"power":POWERS[_life],"ultimate":ULTIMATES[_life],"busy":_casting,"casting_ultimate":_ultimate and _casting,"ultimate_used":_used_ultimate,"elapsed":_elapsed,"recovery":_recovery,"recovering":_casting and _elapsed>=_last_contact,"final_phase":_final_phase,"final_bursts":_final_bursts,"final_next_burst":_final_next_burst,"blood_boost":_boost_left,"blood_aura":is_instance_valid(_aura),"auxiliary":is_instance_valid(_auxiliary),"hazards":states}
 
 func _exit_tree() -> void:
     _clear_hazards()

@@ -71,7 +71,7 @@ static func gait_frame(actor: String, distance: float) -> int:
 
 static func body_height(actor: String) -> float:
     if _is_king(actor):
-        return 86.0 if actor == "previous" else 130.0 if actor in ["ascended","king_aoe","immortal-ascended"] else 107.0
+        return 86.0 if actor == "previous" else 172.0 if actor in ["ascended","king_aoe","immortal-ascended"] else 148.0
     return BODY_HEIGHTS[maxi(0,LIVES.find(actor))]
 
 static func frame_count(actor: String, motion: String) -> int:
@@ -79,18 +79,73 @@ static func frame_count(actor: String, motion: String) -> int:
     if motion=="idle" and ResourceLoader.exists("res://art/gait-"+actor+"-v11.png"):return 1
     return 12 if motion in ["walk","run"] else 6
 
+static func actor_body_height(actor: String) -> float:
+    return body_height(actor)
+
 static func _classic_frame_count(actor: String, motion: String) -> int:
-    if motion in ["walk","run"]:
+    if actor == "previous":
+        return 12 if motion in ["walk","run"] else 6
+    if motion in ["land","hurt"]:return 3
+    if motion=="guard":return 2
+    if motion in ["idle","walk","run","glide","transform"] or motion.begins_with("sovereign_") or motion in ["combo_0","combo_1","combo_2","cleave","strike","throw","thrust","reap","kneel","nova","cast"]:
         return 12
-    if actor in ["ascended","king_aoe","immortal-ascended"] and motion in ["idle","glide","jump","fall","dash"]:
-        return 12
-    if actor in ["player","king","immortal-base","rest"] and motion in ["combo_0","combo_1","combo_2","cleave","strike","throw","thrust"]:
+    if actor in ["ascended","king_aoe","immortal-ascended"] and motion in ["jump","fall"]:
         return 12
     return 6
+
+static func _v12_descriptor(actor: String, motion: String, frame: int) -> Dictionary:
+    var air: bool = actor in ["ascended","king_aoe","immortal-ascended"]
+    var body: float = 172.0 if air else 148.0
+    var stem: String = "air" if air else "base"
+    var travel: String = "air-travel-opened" if air else "base-travel"
+    var f: int = clampi(frame,0,frame_count(actor,motion)-1)
+    var path: String = "res://art/"+travel+"-v12.png"
+    var index: int = f
+    var action: String = motion.trim_prefix("sovereign_")
+    if motion in ["rest","sit","wait","rise"] or (actor=="rest" and motion=="idle"):
+        path="res://art/weary-throne-v12.png"
+        index=(6 if motion=="rise" else 0)+mini(f,5)
+        body=148.0
+    elif motion=="transform":
+        path="res://art/metamorphosis-v12.png"
+        index=f
+        body=172.0
+    elif motion.begins_with("prepare_"):
+        var keys:Dictionary={"prepare_cleave_0":0,"prepare_cleave_1":1,"prepare_cleave_2":2,"prepare_throw":3,"prepare_reap":4,"prepare_nova":5}
+        path="res://art/"+stem+"-preparations-v12.png"
+        index=int(keys.get(motion,0))*6+mini(f,5)
+    elif action in ["combo_0","combo_1","combo_2","cleave","strike"]:
+        path="res://art/"+stem+"-sword-combos-v12.png"
+        index=(int(action.right(1))*12 if action.begins_with("combo_") else 0)+f
+    elif action in ["throw","thrust","reap","kneel","nova","cast"]:
+        path="res://art/"+stem+"-commands-v12.png"
+        index=(0 if action in ["throw","thrust"] else 12 if action in ["reap","kneel"] else 24)+f
+    elif motion in ["walk","run","glide"] or (air and motion in ["jump","fall"]):
+        index=(12 if air else 12)+f
+    elif motion=="start_walk":
+        index=mini(f,5) if air else 0 if f==0 else 24+mini(f,5)
+    elif motion=="stop_walk":
+        index=5-mini(f,5) if air else 0 if f==5 else 29-mini(f,5)
+    elif motion in ["jump","fall"]:
+        index=30+mini(f,5)
+    elif motion=="dash":
+        index=(24 if air else 36)+mini(f,5)
+    elif motion=="guard":
+        index=(30 if air else 42)+mini(f,1)
+    elif motion=="hurt":
+        index=(32 if air else 44)+mini(f,2)
+    elif motion=="land":
+        index=(33 if air else 45)+mini(f,2)
+    if not ResourceLoader.exists(path):
+        return {}
+    return {"path":path,"cell":320,"foot":280,"body":body,"frame":index,"left":true}
 
 static func _descriptor(actor: String, motion: String, frame: int) -> Dictionary:
     var f:int=clampi(frame,0,frame_count(actor,motion)-1)
     if _is_king(actor):
+        if actor != "previous":
+            var redesigned: Dictionary = _v12_descriptor(actor,motion,f)
+            if not redesigned.is_empty():return redesigned
         return _classic_descriptor(actor,"idle" if motion in ["start_walk","stop_walk","land"] else motion,f)
     var life_index:int=LIVES.find(actor)
     var path:String="res://art/gait-"+actor+"-v11.png"
@@ -101,6 +156,8 @@ static func _descriptor(actor: String, motion: String, frame: int) -> Dictionary
 
 static func _classic_descriptor(actor: String, motion: String, frame: int) -> Dictionary:
     var f: int = clampi(frame,0,frame_count(actor,motion)-1)
+    if motion.begins_with("sovereign_"):
+        motion = motion.trim_prefix("sovereign_")
     if _is_king(actor) and motion in ["run","walk"]:
         if actor in ["ascended","king_aoe","immortal-ascended"]:
             return {"path":"res://art/sovereign-air-v10.png","cell":192,"foot":154,"body":130.0,"frame":12+f,"left":true}
@@ -209,9 +266,23 @@ static func portrait_texture(actor: String) -> Texture2D:
     _cache[key] = atlas
     return atlas
 
+static func effect_frame_count(_kind: String = "royal") -> int:
+    return 6
+
 static func effect_texture(row: int, frame: int, kind: String = "royal") -> Texture2D:
+    if kind=="king_blade_v12" and ResourceLoader.exists("res://art/sword-effects-v12.png"):
+        var blade_source: AtlasTexture = _region("res://art/sword-effects-v12.png",Vector2i(192,192),9*6+clampi(frame,0,5)) as AtlasTexture
+        var blade: AtlasTexture = AtlasTexture.new()
+        blade.atlas=blade_source.atlas
+        blade.region=Rect2(blade_source.region.position+Vector2(64,0),Vector2(64,192))
+        blade.filter_clip=true
+        return blade
     var path: String = "res://art/effects-v7.png"
     var rows: int = 8
+    if kind in ["king_base_v12","king_air_v12"]:
+        var royal_path: String = "res://art/sword-effects-v12.png"
+        if ResourceLoader.exists(royal_path):
+            return _region(royal_path,Vector2i(192,192),(6 if kind == "king_air_v12" else 0)*6+clampi(row,0,5)*6+clampi(frame,0,5))
     if kind in ["nova","legacy"]:
         path = "res://art/royal-effects-v7.png"
         rows = 5
@@ -222,16 +293,36 @@ static func effect_texture(row: int, frame: int, kind: String = "royal") -> Text
         rows = 2
     return _region(path,Vector2i(128,128),clampi(row,0,rows-1)*6+clampi(frame,0,5))
 
+static func seated_hip_offset() -> Vector2:
+    return Vector2(0,-40)
+
+static func coronation_floor_offset() -> Vector2:
+    return Vector2(0,-120) if ResourceLoader.exists("res://art/coronation-v12.png") else Vector2(0,-58)
+
 static func coronation_texture(frame: int) -> Texture2D:
+    if ResourceLoader.exists("res://art/coronation-v12.png"):
+        return _region("res://art/coronation-v12.png",Vector2i(320,320),clampi(frame,0,11))
     return _region("res://art/coronation-v7.png",Vector2i(192,192),clampi(frame,0,11))
 
+static func finisher_heart_offset() -> Vector2:
+    return Vector2(-10,-96)
+
+static func finisher_floor_offset() -> Vector2:
+    return Vector2(0,-84) if ResourceLoader.exists("res://art/held-heart-v12.png") else Vector2(0,-128)
+
 static func finisher_texture(frame: int) -> Texture2D:
+    if ResourceLoader.exists("res://art/held-heart-v12.png"):
+        return _region("res://art/held-heart-v12.png",Vector2i(384,320),clampi(frame,0,11))
     return _region("res://art/held-impalement-v7.png",Vector2i(320,256),clampi(frame,0,11))
 
 static func skill_icon(index: int, _phase: int = 1) -> Texture2D:
+    if ResourceLoader.exists("res://art/skill-icons-v12.png"):
+        return _region("res://art/skill-icons-v12.png",Vector2i(32,32),(4 if _phase>1 else 0)+clampi(index,0,3),4)
     return _region("res://art/skill-icons.png",Vector2i(32,32),clampi(index,0,3),4)
 
 static func transition_texture(frame: int) -> Texture2D:
+    if ResourceLoader.exists("res://art/metamorphosis-v12.png"):
+        return _region("res://art/metamorphosis-v12.png",Vector2i(320,320),clampi(frame,0,11))
     return _region("res://art/transformation-v7.png",Vector2i(192,192),clampi(frame,0,5))
 
 static func opening_duel_texture(frame: int) -> Texture2D:

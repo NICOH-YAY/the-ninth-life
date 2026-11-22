@@ -1,0 +1,5 @@
+import sharp from'sharp';import{writeFile}from'node:fs/promises';const pieces=[],report=[];
+const line=await sharp({create:{width:320,height:320,channels:4,background:'#00000000'}}).composite([{input:Buffer.from('<svg width="320" height="320"><path d="M108 280H212" stroke="#ff3344" stroke-width="1"/></svg>')}]).png().toBuffer();
+for(let f=0;f<12;f++){const b=await sharp('godot/art/base-travel-v12.png').extract({left:f%6*320,top:(2+Math.floor(f/6))*320,width:320,height:320}).png().toBuffer(),{data}=await sharp(b).ensureAlpha().raw().toBuffer({resolveWithObject:true});let bottom=-1;for(let y=200;y<320;y++)for(let x=108;x<212;x++)if(data[(y*320+x)*4+3]>128)bottom=Math.max(bottom,y);report.push({frame:f,centralAlphaBottom:bottom,delta:bottom-280});const crop=await sharp(b).composite([{input:line}]).png().toBuffer();pieces.push({input:crop,left:f%6*320,top:Math.floor(f/6)*320});}
+await sharp({create:{width:1920,height:640,channels:4,background:'#111524'}}).composite(pieces).png().toFile('assets/sovereign-v12/walk-paw-contact-proof.png');
+console.log(report);await writeFile('assets/sovereign-v12/walk-paw-contact-proof.json',JSON.stringify(report,null,2));

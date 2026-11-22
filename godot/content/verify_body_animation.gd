@@ -8,6 +8,7 @@ var checks: int = 0
 var failures: Array[String] = []
 var sequences: Array[Dictionary] = []
 var sheets: Dictionary = {}
+var pixel_sequences: Dictionary = {}
 
 func _initialize() -> void:
     call_deferred("_run")
@@ -21,11 +22,15 @@ func check(condition: bool, description: String) -> void:
 func sequence(actor: String, motion: String, frame_total: int = 6) -> void:
     check(ACTOR.frame_count(actor, motion) == frame_total, actor + ": " + motion + " must expose the intended frame count.")
     var hashes: Dictionary = {}
+    var ordered_hashes: Array[String] = []
     var regions: Dictionary = {}
     var anchors: Array[int] = []
     for frame in range(frame_total):
         var descriptor: Dictionary = ACTOR._descriptor(actor, motion, frame)
         var path: String = str(descriptor.path)
+        if actor in ["king","ascended"]:
+            check(path.contains("v12"), actor + ": " + motion + " must use the actual redesigned atlas, not an older royal fallback.")
+            check(int(descriptor.cell) == 320 and int(descriptor.foot) == 280, actor + ": redesigned poses must retain the shared320cell/paw280 anchor.")
         if VISITORS.has(actor) and motion in ["walk","run","start_walk","stop_walk","idle"]:
             check(path == "res://art/gait-"+actor+"-v11.png", actor + ": gait and neutral must come from that visitor's own new body sheet.")
         if not sheets.has(path):
@@ -44,7 +49,9 @@ func sequence(actor: String, motion: String, frame_total: int = 6) -> void:
         var region: Rect2i = Rect2i(texture.region)
         var crop: Image = (sheets[path] as Image).get_region(region)
         check(not crop.is_empty(), actor + ": " + motion + " frame must contain image data.")
-        hashes[crop.get_data().hex_encode().sha256_text()] = true
+        var pixel_hash: String = crop.get_data().hex_encode().sha256_text()
+        hashes[pixel_hash] = true
+        ordered_hashes.append(pixel_hash)
         regions[path + ":" + str(region)] = true
         var foot: int = int(descriptor.foot)
         var bottom: int = -1
@@ -60,6 +67,7 @@ func sequence(actor: String, motion: String, frame_total: int = 6) -> void:
             check(bottom >= 0 and foot > 0 and foot < crop.get_height(), actor + ": " + motion + " must retain a valid body anchor.")
     check(hashes.size() == frame_total, actor + ": " + motion + " must contain " + str(frame_total) + " different drawn pixel frames, not repeated metadata.")
     check(regions.size() == frame_total, actor + ": " + motion + " must select " + str(frame_total) + " different atlas regions.")
+    pixel_sequences[actor+":"+motion] = ordered_hashes
     sequences.append({"actor": actor, "motion": motion, "unique_pixel_frames": hashes.size(), "unique_regions": regions.size(), "foot_offsets": anchors})
 
 func _run() -> void:
@@ -67,17 +75,34 @@ func _run() -> void:
     walkers.append_array(VISITORS)
     for actor in walkers:
         sequence(actor, "walk", 12)
-    sequence("king", "idle", 6)
+    sequence("king", "idle", 12)
     sequence("ascended", "idle", 12)
     for actor in ["king", "ascended"]:
         for motion in KING_PREPARATIONS:
             sequence(actor, motion, 6)
-    for motion in ["combo_0","combo_1","combo_2","throw"]:
-        sequence("king", motion, 12)
-        sequence("ascended", motion, 6)
+    var air_signatures: Dictionary = {}
+    var air_pose_sets: Dictionary = {}
     for actor in ["king","ascended"]:
-        sequence(actor, "reap", 6)
-        sequence(actor, "nova", 6)
+        for motion in ["combo_0","combo_1","combo_2","throw","reap","nova"]:
+            var actual_motion: String = "sovereign_"+motion if actor == "ascended" else motion
+            sequence(actor, actual_motion, 12)
+            if actor == "ascended":
+                var drawn: Array = pixel_sequences.get(actor+":"+actual_motion, [])
+                air_signatures[JSON.stringify(drawn).sha256_text()] = true
+                var canonical: Array = drawn.duplicate()
+                canonical.sort()
+                air_pose_sets[JSON.stringify(canonical).sha256_text()] = true
+    check(air_signatures.size() == 6 and air_pose_sets.size() == 6, "Six airborne attacks must have independent actual drawn sequences and pose sets, not renamed or reordered copies.")
+    for motion in ["jump","dash"]:sequence("king",motion,6)
+    for motion in ["glide","jump","fall"]:sequence("ascended",motion,12)
+    sequence("ascended","dash",6)
+    for actor in ["king","ascended"]:
+        sequence(actor,"land",3)
+        sequence(actor,"hurt",3)
+        sequence(actor,"guard",2)
+        sequence(actor,"transform",12)
+        sequence(actor,"rest",6)
+        sequence(actor,"rise",6)
     var strides: Dictionary = {}
     for actor in VISITORS:
         var stride: float = ACTOR.gait_stride(actor)

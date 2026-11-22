@@ -13,11 +13,11 @@ const MELEE = [
  {"reach":96.0,"tell":0.68,"height":70.0,"impulse":460.0,"lift":190.0,"guard":0.18},
  {"reach":52.0,"tell":0.46,"height":60.0,"impulse":120.0,"lift":0.0,"guard":0.0},
  {"reach":140.0,"tell":0.62,"height":105.0,"impulse":270.0,"lift":0.0,"guard":0.0},
- {"reach":90.0,"tell":0.56,"height":88.0,"impulse":340.0,"lift":100.0,"guard":0.10}]
+ {"reach":100.0,"tell":0.48,"height":125.0,"impulse":420.0,"lift":130.0,"guard":0.16}]
 const ABILITY_TELL = [0.70,0.48,0.62,0.50,0.70,0.78,0.48,0.62,0.64]
-const POISE = [55.0,76.0,100.0,70.0,72.0,125.0,68.0,90.0,108.0]
-const RECOVERY = [0.70,0.48,0.66,0.50,0.58,0.72,0.46,0.64,0.58]
-const ABILITY_CD = [3.8,2.15,3.1,2.7,2.8,3.5,2.9,2.4,2.25]
+const POISE = [55.0,76.0,100.0,70.0,72.0,125.0,68.0,90.0,150.0]
+const RECOVERY = [0.70,0.48,0.66,0.50,0.58,0.72,0.46,0.64,0.46]
+const ABILITY_CD = [3.8,2.15,3.1,2.7,2.8,3.5,2.9,2.4,1.0]
 const MOVES = {
  "cleave":{"name":"Crownsteel","tell":0.27,"active":0.1,"recover":0.36,"cooldown":0.55,"damage":28.0},
  "throw":{"name":"Oathpiercer","tell":0.42,"active":0.11,"recover":0.42,"cooldown":1.35,"damage":34.0},
@@ -40,13 +40,17 @@ const MOBILITY = [
  {"speed":560.0,"duration":0.27,"cooldown":2.40,"chain":2,"hop":220.0},
  {"speed":820.0,"duration":0.20,"cooldown":1.45,"chain":3,"hop":0.0},
  {"speed":490.0,"duration":0.30,"cooldown":2.20,"chain":2,"hop":0.0},
- {"speed":720.0,"duration":0.25,"cooldown":1.35,"chain":3,"hop":280.0}
+ {"speed":780.0,"duration":0.26,"cooldown":1.0,"chain":3,"hop":340.0}
 ]
 
 static func move_spec(id: String, phase: int) -> Dictionary:
  return (CROWN_MOVES[id] if phase == 2 else MOVES[id]).duplicate()
 
+const FINAL_PROFILE = {"hp":1020.0,"damage":54.0,"speed":285.0,"poise":150.0,"phase_threshold":0.55,"phase_two_chain":4,"phase_two_speed":315.0,"phase_two_recovery":0.40}
+
 static func stats(index: int) -> Dictionary:
+ if index == 8:
+  return {"hp":FINAL_PROFILE.hp,"damage":FINAL_PROFILE.damage,"speed":FINAL_PROFILE.speed}
  if index == 0:
   return {"hp":260.0,"damage":4.0,"speed":145.0}
  return {"hp":250.0+52.0*(index-1),"damage":16.0+3.5*(index-1),"speed":175.0+12.0*(index-1)}

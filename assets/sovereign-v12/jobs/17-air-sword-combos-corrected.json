@@ -1,0 +1,38 @@
+{
+  "index": 17,
+  "id": "air-sword-combos-corrected",
+  "job_id": "e9d4b843-0eb8-454d-82ec-48e8cf0682e0",
+  "selection": "selected",
+  "reason": "Correct six-column layout; independent low/rising/overhead sword moves.",
+  "localSource": "assets/sovereign-v12/air-sword-combos-original.png",
+  "model": "gpt_image_2_6",
+  "use_unlim": true,
+  "resolution": "2k",
+  "quality": "medium",
+  "status": "completed",
+  "providerCreatedAt": 1795327336.107935,
+  "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_060216_e9d4b843-0eb8-454d-82ec-48e8cf0682e0.png",
+  "actualProviderParams": {
+    "prompt": "EXACT GRID REQUIRED: SIX columns by SIX rows = THIRTY SIX complete separate sprites. Not five columns. Make figures smaller with wide transparent padding so all36 fit. Each row MUST contain6 complete cats spaced identically, no overlapping cell borders. Production sprite atlas for ORIGINAL pixel action game. Preserve reference WINTER TYRANT cat identity: SHORT FLAT FELINE face, broad whisker cheeks, tiny nearly flush black cat nose, short upright triangular CAT ears, white ivory fur, severe red narrow eyes, lean tall angular humanoid torso, silver/champagne armor, tall gold/obsidian crown, crimson lining and obsidian ragged royal mantle, physical dark steel long sword with bright ivory/gold edge. NO canine/wolf/fox snout, no chibi, no bulky cute proportions. Genuine crisp 16-bit pixel sprites, hard flat32color clusters, no painterly blur/3D/soft gradients. Transparent empty background. Strict exactly6 equal columns; rows specified below; every cell SAME dimension, same anatomy/proportions and scale; centered hips horizontal, boots at same baseline88percent cellheight, whole weapon/mantle in cell, no text/gridlines/scenery. Sideview facing LEFT, sword reaches LEFT. Tall standing core excluding crown/cape/sword about46percent cellheight; roomy padding. Every frame physically different, continuous coherent action with drawn paws/hips/shoulders/cloth.\nExactly6rows THREE12frame ASCENDED physical sword moves, each2rows; frame0-4load,5-7contact,8-11recover. Same taller ivory shortfaced cat, open silver ribarmor, splintercrown, magenta/gold chest, two ragged crimson wingcloth panels, onlyTWO arms, hanging relaxed legs. Rows0-1 GLOAMRAKE broad LOW/DOWNWARD sweep to LEFT, swordtip extends BELOW boots toward grounded small enemy, shoulder low, real blade visible. Rows2-3 RISINGFAN low reverse coil then upward fan cut, torso twists and mantle trails. Rows4-5 OVERHEADSLAM two white paws hold sword high then drive diagonally DOWN/LEFT below bootline, cape flares above. Must have3 clearly independent motions and recovery, not reused generic airborne swing. Keep sword insidecell.\nThe six frames for every halfsequence must remain in their six columns; do not reduce to5. Keep each character plus weapon/cloak within central80percent of its cell. Long sword diagonal nothorizontal outsidecell.",
+    "aspect_ratio": "3:2",
+    "medias": [
+      {
+        "role": "image",
+        "data": {
+          "id": "022cede2-e1a5-4c06-a6fa-4ea33691896d",
+          "type": "image_job",
+          "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxutfUTS7l31WJvQcHkO7xzOS5/hf_20261122_055428_022cede2-e1a5-4c06-a6fa-4ea33691896d.png"
+        }
+      }
+    ],
+    "width": 2048,
+    "height": 1360,
+    "quality": "medium",
+    "resolution": "2k",
+    "model": "aurora-img-alpha",
+    "remove_bg": false,
+    "reference_elements": [],
+    "background": "transparent",
+    "output_format": "png"
+  }
+}
