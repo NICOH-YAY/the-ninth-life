@@ -1,0 +1,43 @@
+# AI-use disclosure: written by Claude Code for Nicoh on 2026-12-01.
+# Deploys a prebuilt Godot web export to GitHub Pages. The game is now developed in the
+# private course repository columbia-university-ai-games/final-nicoh-yay; its
+# `npm run deploy:web` uploads the export as a release asset here and starts this workflow.
+name: Publish game to GitHub Pages
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag holding web.tar.gz (web-<commit>)
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download the web build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          case "$TAG" in web-*) ;; *) echo "Tag must start with web-"; exit 1 ;; esac
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern web.tar.gz
+          mkdir site
+          tar -xzf web.tar.gz -C site
+          test -f site/index.html && test -f site/index.pck && test -f site/build-info.json
+          echo "Deploying $(jq -r .buildStamp.commit site/build-info.json)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
